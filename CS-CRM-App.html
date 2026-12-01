@@ -133,6 +133,11 @@
   const TIERS = ['Enterprise', 'Mid-Market', 'SMB'];
   const HEALTH_SCORES = ['Green', 'Yellow', 'Red'];
 
+  // SCHEDULED SYNC NOTE (2026-12-01): usage-data.json on main is still generatedDate 2026-11-25, not today (no PC usage pull committed
+  // since 11/25), so it was not used; no "Weekly Usage Review - Master.xlsx" saved after 2026-11-05 was found, so MARKET_USAGE_DATA and
+  // the usageDrop flags are unchanged. Trello: no new touchpoint cards on any tracked account board since 11/24 (Sinclair Open Items only
+  // got a Zendesk support card, #55330). Outlook: same 6 customer meetings this week (rebuilt). Jira: see ACCOUNT_SYNC_META/
+  // MARKET_TICKETS_DATA comments for the 11/30 delta (Sinclair 50->49, Hearst 84->83, Entravision 29->28).
   // SCHEDULED SYNC NOTE (2026-11-30): usage-data.json on main is still generatedDate 2026-11-25, not today (no PC usage pull committed
   // since 11/25), so it was not used; the newest "Weekly Usage Review - Master.xlsx" is still the 2026-11-05 save, so MARKET_USAGE_DATA
   // and the usageDrop flags are unchanged. Trello: no new touchpoint cards on any tracked account board since 11/24. Outlook: 6 customer
@@ -591,12 +596,19 @@
   // workbook newer than 11/05).
   // Re-pulled 2026-11-27: only RO-11238, RO-9285 and RO-10707 were updated since the 11/26 sync - none resolved, none new. All counts
   // unchanged. usageDrop unchanged (usage-data.json is dated 11/25, not today; no workbook newer than 11/05).
+  // Re-pulled 2026-12-01 (delta of RO tickets updated since the 11/30 sync): Sinclair 50->49 - RO-11432 (Program filter never loads)
+  // Testing Required 11/30 and its duplicate RO-11433 Won't Do 11/30; new RO-11439 (Sinclair: enable the split/Sports rate card by
+  // market) counted. New RO-11440 (segments-query hardening follow-up) is platform work that only lists Sinclair stations as test cases -
+  // excluded, same as RO-11302. Hearst 84->83 - RO-11438 (Harrisburg DOW edit) Won't Do 11/30, folded into existing open RO-10690
+  // ("Hearst: Edit Day of Week on traffic system programs", already in the raw count). Entravision 29->28 - RO-11412 (Las Vegas
+  // KELV/KINC filters hang) Testing Required 12/01. RO-11441, RO-11238, RO-11023, RO-11176, RO-5340 name no tracked account. Others
+  // unchanged. usageDrop unchanged (usage-data.json is dated 11/25, not today; no workbook newer than 11/05).
   const ACCOUNT_SYNC_META = {
     "AMC Networks (AMCN)": { unresolvedTickets: 6, usageDrop: true },
     "Nexstar Media Group": { unresolvedTickets: 6, usageDrop: true },
-    "Sinclair Broadcast Group": { unresolvedTickets: 50, usageDrop: false },
-    "Hearst Television": { unresolvedTickets: 84, usageDrop: false },
-    "Entravision Communications": { unresolvedTickets: 29, usageDrop: true },
+    "Sinclair Broadcast Group": { unresolvedTickets: 49, usageDrop: false },
+    "Hearst Television": { unresolvedTickets: 83, usageDrop: false },
+    "Entravision Communications": { unresolvedTickets: 28, usageDrop: true },
     "Gray Television": { unresolvedTickets: 29, usageDrop: true },
     "Paramount Global": { unresolvedTickets: 0, usageDrop: false },
     "Renda Broadcasting": { unresolvedTickets: 1, usageDrop: true },
@@ -664,6 +676,10 @@
   // ticket resolved since 11/25.
   // Re-checked 2026-11-27: no new or resolved market tickets since 11/26 - no entries changed.
   // Re-checked 2026-11-30: no new or resolved market tickets since 11/27 - no entries changed.
+  // Re-checked 2026-12-01: removed resolved RO-11432/RO-11433 from Sinclair Austin and Mobile, RO-11412 from Entravision Las Vegas, and
+  // RO-11438 (Won't Do) from Hearst Harrisburg. Added open RO-10690 (Hearst DOW edit on traffic programs - its description names both
+  // Des Moines and Ben at Harrisburg) to HARRISBURG-LNCSTR-lEB-YORK and DES MOINES-AMES. New RO-11439 (Sinclair split rate card by market)
+  // only uses Austin/Baltimore/Columbus as an illustrative example - not mapped to any market.
   const MARKET_TICKETS_DATA = {
     "AMC Networks (AMCN)": {},
     "Nexstar Media Group": {
@@ -678,8 +694,8 @@
       "Rochester, NY": "",
       "Little Rock, AR": "RO-11414: WOMS wizard should hide expired programs, export mappings to Excel and always export all forward weeks (KATV testing); RO-11194: WOMS auto-map picks the right show but wrong airing (KATV); RO-11192: WOMS XML export sends unrounded tier-cascaded override values (KATV)",
       "Seattle, WA (TV)": "RO-10809: Newly added traffic-system program not sorted near matching day-of-week/time programs (KOMO Dynamic Rate Card); RO-5604: Rate Card Inventory Code/Programs filters load very slowly (KOMO, 767-segment example)",
-      "Austin, TX": "RO-11432: Program filter never loads so Get Data stays disabled (reported for KEYE/NEYE, segments query timeouts); RO-11433: Duplicate of RO-11432; RO-10281: Political-window initialization popup doesn't name which window(s) it affects when multiple are selected (KEYE); RO-7319: Close rate should never be below P3 rate (multi-market ticket incl. Austin)",
-      "Mobile, AL": "RO-11432: Program filter never loads so Get Data stays disabled (reported for Diane Farris on WJTC/EEAR, segments query timeouts); RO-11433: Duplicate of RO-11432",
+      "Austin, TX": "RO-10281: Political-window initialization popup doesn't name which window(s) it affects when multiple are selected (KEYE); RO-7319: Close rate should never be below P3 rate (multi-market ticket incl. Austin)",
+      "Mobile, AL": "",
       "Baltimore, MD": "RO-9800: Holding Capacity feature requested, using 3 Baltimore stations as the worked example; RO-6876: WBFF 6a News rates barely moved after a reference-rate fix",
       "Las Vegas, NV": "RO-7993: Discount-vs-weeks-prior pricing idea, starting with oversold station KNSV",
       "Abilene, TX": "RO-7319: Close rate should never be below P3 rate (multi-market ticket naming KTXS/Abilene)",
@@ -692,12 +708,12 @@
     "Hearst Television": {
       "Pittsburgh": "RO-11175: Lauren wants 2027 Q1/Q2 rates set, mostly for sports and specials; RO-10421: Hearst (especially WTAE) wants ratings data incorporated into Aida; RO-10294: WOMS auto-map misses recurring WTAE programs (Family Feud, Jennifer Hudson, DWTS, etc.) - Lauren compiling the full list; RO-9893: Hearst WTAE Inventory Planning Report (+5 more)",
       "BURLINGTON-PLATTSBURGH": "RO-11122: Wants past P-Code quarter metrics, 2+ years back, skipping political years; RO-10762: SQAD metrics requested by Hearst Burlington; RO-10294: Program matching so Burlington can upload RateOptics rates into WOMS",
-      "DES MOINES-AMES": "RO-11172: KCCI political-minutes booking detail cited in the cross-customer political-LUR bug; RO-11150: Add an LY AUR metric; RO-11149: New 'under 70% low predicted sellout' insight (+1 more)",
+      "DES MOINES-AMES": "RO-10690: Late news sold M-Su 10p but the traffic program shows Mon-Fri - needs day-of-week editing; RO-11172: KCCI political-minutes booking detail cited in the cross-customer political-LUR bug; RO-11150: Add an LY AUR metric; RO-11149: New 'under 70% low predicted sellout' insight (+1 more)",
       "MONTEREY-SALINAS": "RO-11194: WOMS live mappings point at segments with no current rates on several stations incl. KSBW; RO-9737: Jeff's WideOrbit traffic-data cleanup call (shared with Cincinnati); RO-9734: Duplicate KSBW_ET program rows after a station/program breakout; RO-3638: KSBW_ET pipeline failures in generateRDS step (+2 more)",
       "CINCINNATI": "RO-11013: Verification case for the political-LUR credited/displaced-spot bug (WLWT); RO-9737: Jeff's WideOrbit traffic-data cleanup call (shared with Monterey-Salinas)",
       "ORLANDO-DAYTONA BEACH-MELBOURNE": "RO-11194: WOMS live mappings point at segments with no current rates on several stations incl. WESH; RO-10535: WKCF wants LUR violations to account for advertiser added-value bonus spots; RO-10476: Make T2 the primary tier for all stations (screenshot only); RO-2429: Missing historical information for some WKCF prime programs",
       "WEST PALM BEACH-FT. PIERCE": "RO-11166: Sports-program order jumped out of order after a data load, reported by Devin (WPBF)",
-      "HARRISBURG-LNCSTR-lEB-YORK": "RO-11438: Ben (WGAL) can no longer edit a program's day-of-week (e.g. Sat/Sun to Sun only) on the rate card; RO-10764: Wants CPM and impressions added to Rate Performance; RO-10528: Asking whether WGAL digital data exists in the WO feed",
+      "HARRISBURG-LNCSTR-lEB-YORK": "RO-10690: Ben (WGAL) wants to edit a traffic program's day-of-week (e.g. Sat/Sun to Sun only) on the rate card; RO-10764: Wants CPM and impressions added to Rate Performance; RO-10528: Asking whether WGAL digital data exists in the WO feed",
       "KANSAS CITY": "RO-11194: WOMS live mappings point at segments with no current rates on several stations incl. KCWE/KMBC",
       "Milwaukee": "RO-11220: Jason Ferguson wants a custom report combining Inventory Insights + Advertiser Insights (CPM by program/daypart)",
       "GREENVILLE-SPARTANBURG-ASHEVILLE-ANDERSON": "",
@@ -711,7 +727,7 @@
     },
     "Entravision Communications": {
       "Denver": "RO-11255: Political Rate Card shows blank/out-of-order rates for KCEC (Denver); RO-11127: Day-of-week ordering wrong on the Denver political rate card; RO-10107: Don wants his sales assistants notified when he makes rate overrides; RO-9867: WoW rate-increase insight over-counts when Denver is combined with Albuquerque (+2 more)",
-      "Las Vegas": "RO-11412: TV rate card segment filters hang after Dayparts when KELV-TV and KINC-TV are both selected; RO-10685: Midday news showing wrong time block, already fixed for Las Vegas (asked to extend to other markets)",
+      "Las Vegas": "RO-10685: Midday news showing wrong time block, already fixed for Las Vegas (asked to extend to other markets)",
       "Albuquerque": "RO-9867: WoW rate-increase insight over-flags; Albuquerque alone behaves correctly, but combining it with Denver over-counts",
       "Phoenix": "RO-8653: Matt wants a talent-fees tab (per-DJ endorsement fee) added to the rate card",
       "El Paso": "RO-10352: Condense same-named Entravision programs into one, sell by time (KUNP)"
@@ -814,6 +830,8 @@
   // Vertical Grooming, focus/reminder blocks, EB Medical Leave, Savannah PTO Fri 12/4) and non-tracked accounts (Cumulus touchpoint, SXM
   // ProposalPRO touch point). Note: Savannah has an all-day PTO block on Fri 12/4, but the Hearst West Palm Beach and AMCN meetings that
   // day are still on the calendar and not cancelled, so they are kept. No new Trello notes for these markets since the last sync.
+  // Rebuilt 2026-12-01 from a fresh Outlook pull (Mon 2026-11-30 00:00 - Sat 2026-12-05 00:00 ET, 24 events, none cancelled): the same 6
+  // customer meetings with unchanged times and rosters; same internal/non-tracked exclusions as 11/30. No new Trello notes for these markets.
   const WEEKLY_GLANCE_MONDAY = '2026-11-30';
   const WEEKLY_MEETINGS_DATA = [
     { id: "tue-sinclair-accountwide", day: "Tuesday", date: "2026-12-01", time: "11:00 AM ET", company: "Sinclair Broadcast Group", label: "Account-wide", attendees: "Robert Lewis, Ryan Beinstein, Dominick Latorre, Ryan McCoy, Billy Robbins", lastCallNotes: "(Trello, 2026-11-24) Weekly touchpoint with Robert Lewis and Ryan Beinstein: Q1 WOMS export tests (Little Rock, Birmingham) matched 100% of rates where programs exist in both systems; agreed to drop the export date box, hide historical programs, tighten day/time matching and add an 'Export mismatch report', plus a 5-market feature-flagged Sports Rate Card pilot. Robert covers as primary liaison for the next 8-12 weeks; political review set for next Tuesday with Alex." },
@@ -824,7 +842,7 @@
     { id: "fri-amcn-accountwide", day: "Friday", date: "2026-12-04", time: "12:30 PM ET", company: "AMC Networks (AMCN)", label: "Account-wide", attendees: "Christine Esser, Jason Baron, Cory Angerthal, Thomas Etheridge, and 4 others", lastCallNotes: "(Trello, 2026-11-20) Weekly check-in with Richard Bula, Thomas Etheridge, Pat Russo, Christine Esser and Robyn Goldman: QoQ pacing is strong (AMC up 16%) and the five-year tiered advertiser report is live; DR-for-ADU swap analysis is blocked until liability data (including manual deal corrections in WideOrbit) is reconciled, so Jacob will compare his rolling quarterly liability export with Tom's and finalize global advertiser views with Jason." }
   ];
 
-  const EXTERNAL_DATA = { lastSyncedAt: '2026-11-30' };
+  const EXTERNAL_DATA = { lastSyncedAt: '2026-12-01' };
 
   function buildMarkets(companyName) {
     const callData = MARKET_CALL_DATA[companyName] || {};
