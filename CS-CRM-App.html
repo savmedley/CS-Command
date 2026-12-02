@@ -133,6 +133,11 @@
   const TIERS = ['Enterprise', 'Mid-Market', 'SMB'];
   const HEALTH_SCORES = ['Green', 'Yellow', 'Red'];
 
+  // SCHEDULED SYNC NOTE (2026-12-02): usage-data.json on main is generatedDate 2026-12-01, not today (no PC usage pull committed for
+  // 12/02 as of ~08:10 ET), so it was not used; no "Weekly Usage Review - Master.xlsx" saved after 2026-11-05 was found, so
+  // MARKET_USAGE_DATA and the usageDrop flags are unchanged. Trello: new 12/01 Sinclair account-wide touchpoint (no market row; feeds the
+  // weekly meetings tab only); Sinclair Open Items only got a Zendesk support card (#55406). Outlook: Nexstar Myrtle Beach's Tue 12/01
+  // meeting is no longer on the calendar - 5 customer meetings this week. Jira: no count changes (RO-11442 was created and resolved 12/01).
   // SCHEDULED SYNC NOTE (2026-12-01): usage-data.json on main is still generatedDate 2026-11-25, not today (no PC usage pull committed
   // since 11/25), so it was not used; no "Weekly Usage Review - Master.xlsx" saved after 2026-11-05 was found, so MARKET_USAGE_DATA and
   // the usageDrop flags are unchanged. Trello: no new touchpoint cards on any tracked account board since 11/24 (Sinclair Open Items only
@@ -428,6 +433,7 @@
   // support-ticket comments from Ryan Beinstein - account-level, no market). Entravision Monterey advanced to its
   // 11/09 Outlook working session with Sean Stade (2027 priority rate card).
   // Re-checked 2026-11-12: no board has a new touchpoint card since 11/10. No entries changed.
+  // Re-checked 2026-12-02: the only new card is Sinclair's account-wide 12/01 touchpoint (Sinclair has no per-market entries). No entries changed.
   const MARKET_CALL_DATA = {
     "Hearst Television": {
       "BIRMINGHAM (ANN AND TUSC)": "2026-03-12 (Trello): A touchpoint card exists but has no description or comments logged - no substantive detail available.",
@@ -603,6 +609,9 @@
   // ("Hearst: Edit Day of Week on traffic system programs", already in the raw count). Entravision 29->28 - RO-11412 (Las Vegas
   // KELV/KINC filters hang) Testing Required 12/01. RO-11441, RO-11238, RO-11023, RO-11176, RO-5340 name no tracked account. Others
   // unchanged. usageDrop unchanged (usage-data.json is dated 11/25, not today; no workbook newer than 11/05).
+  // Re-checked 2026-12-02: all 47 RO tickets created/updated since 12/01 reviewed. RO-11442 (Sinclair split rate card capability) was
+  // created and resolved on 12/01 after the last sync, so it was never counted. RO-11154 and RO-10999 (Testing Required) and RO-11186
+  // (RadioOne) name no tracked account; new RO-11443 is Audacy (not tracked). No count changes. usageDrop unchanged.
   const ACCOUNT_SYNC_META = {
     "AMC Networks (AMCN)": { unresolvedTickets: 6, usageDrop: true },
     "Nexstar Media Group": { unresolvedTickets: 6, usageDrop: true },
@@ -680,6 +689,7 @@
   // RO-11438 (Won't Do) from Hearst Harrisburg. Added open RO-10690 (Hearst DOW edit on traffic programs - its description names both
   // Des Moines and Ben at Harrisburg) to HARRISBURG-LNCSTR-lEB-YORK and DES MOINES-AMES. New RO-11439 (Sinclair split rate card by market)
   // only uses Austin/Baltimore/Columbus as an illustrative example - not mapped to any market.
+  // Re-checked 2026-12-02: no market ticket resolved and no new market-specific tickets since 12/01 - no entries changed.
   const MARKET_TICKETS_DATA = {
     "AMC Networks (AMCN)": {},
     "Nexstar Media Group": {
@@ -832,17 +842,19 @@
   // day are still on the calendar and not cancelled, so they are kept. No new Trello notes for these markets since the last sync.
   // Rebuilt 2026-12-01 from a fresh Outlook pull (Mon 2026-11-30 00:00 - Sat 2026-12-05 00:00 ET, 24 events, none cancelled): the same 6
   // customer meetings with unchanged times and rosters; same internal/non-tracked exclusions as 11/30. No new Trello notes for these markets.
+  // Rebuilt 2026-12-02 from a fresh Outlook pull (Mon 2026-11-30 00:00 - Sat 2026-12-05 00:00 ET, 23 events, none cancelled): 5 customer
+  // meetings kept. Nexstar Myrtle Beach's Tue 12/01 meeting is no longer on the calendar (a direct "Myrtle Beach" search returns nothing this
+  // week), so it was dropped. Sinclair's last-call notes now use the new 12/01 Trello card. Same internal/non-tracked exclusions as 11/30.
   const WEEKLY_GLANCE_MONDAY = '2026-11-30';
   const WEEKLY_MEETINGS_DATA = [
-    { id: "tue-sinclair-accountwide", day: "Tuesday", date: "2026-12-01", time: "11:00 AM ET", company: "Sinclair Broadcast Group", label: "Account-wide", attendees: "Robert Lewis, Ryan Beinstein, Dominick Latorre, Ryan McCoy, Billy Robbins", lastCallNotes: "(Trello, 2026-11-24) Weekly touchpoint with Robert Lewis and Ryan Beinstein: Q1 WOMS export tests (Little Rock, Birmingham) matched 100% of rates where programs exist in both systems; agreed to drop the export date box, hide historical programs, tighten day/time matching and add an 'Export mismatch report', plus a 5-market feature-flagged Sports Rate Card pilot. Robert covers as primary liaison for the next 8-12 weeks; political review set for next Tuesday with Alex." },
-    { id: "tue-nexstar-myrtlebeach", day: "Tuesday", date: "2026-12-01", time: "12:00 PM ET", company: "Nexstar Media Group", label: "Myrtle Beach", attendees: "Jeff Taylor, Amy Bonnell, Matt Bowman", lastCallNotes: "2026-11-17 (Trello): Touchpoint with Matt Bowman and Jeff Taylor (WBTW) - Matt is reworking tier multipliers because past submit rates ran 3-4x above actual closes (e.g. 7-8a Level 2 at $540 vs ~$170-200 closes) and will share a finalized Q2 card once Nexstar corporate guidance is confirmed; sports stays on overrides with a $1,000 placeholder for the NCAA March Madness bracket preview, and the new CW affiliate will be priced once its history is available." },
+    { id: "tue-sinclair-accountwide", day: "Tuesday", date: "2026-12-01", time: "11:00 AM ET", company: "Sinclair Broadcast Group", label: "Account-wide", attendees: "Robert Lewis, Ryan Beinstein, Dominick Latorre, Ryan McCoy, Billy Robbins", lastCallNotes: "(Trello, 2026-12-01) Touchpoint with Robert Lewis, Ryan Beinstein and Billy Robbins: they welcomed rate-card auto-save (Savannah to post a Chameleon in-app message) and the Inventory Insights section-level breakout; Ryan and Robert will send a prioritized political-2028 list (stand-alone out-of-window candidate tier, 3-week sub-ranges within windows, rep-firm ingestion), the Sports rate card is enabled for SIM Team Leadership only for testing, and JT will walk Billy through Report Studio predicted sellout next Tuesday 10:30 AM." },
     { id: "wed-nexstar-champaign", day: "Wednesday", date: "2026-12-02", time: "11:00 AM ET", company: "Nexstar Media Group", label: "Champaign", attendees: "Annette Fisher, A. Salas, A. Ritchie, E. Ramey, W. Glisson", lastCallNotes: "2026-11-18 (Outlook): 'RateOptics Touchpoint | Nexstar Champaign' held with the WCIA team (A. Bialeschki, A. Salas, E. Ramey, W. Glisson, A. Ritchie); no Trello notes logged yet. Same-day Jira RO-11409 records Champaign's ask for a weekly AE Pacing report (QoQ/YoY, pending business by month) in Reports Studio." },
     { id: "wed-entravision-officehours", day: "Wednesday", date: "2026-12-02", time: "4:00 PM ET", company: "Entravision Communications", label: "Office Hours (all markets)", attendees: "Zachary Foster, Miranda Cowdrey, Carmen Sepulveda, Juan Navarro, and others", lastCallNotes: "(Trello, 2026-11-18) Office hours with Ruben, a daily TV rate-card user, who said the new rate-card UI saves ~20% of his time and he will promote it internally; he also reported Las Vegas not loading after the release (fixed live on the call, El Paso to be spot-checked) and RA will email screenshots of the new UI to drive adoption." },
     { id: "fri-hearst-westpalm", day: "Friday", date: "2026-12-04", time: "10:00 AM ET", company: "Hearst Television", label: "WEST PALM BEACH-FT. PIERCE", attendees: "Danny Hastaba, Kristin Davin, Devin Horenstein", lastCallNotes: "2026-11-20 (Trello): Touchpoint with Devin Horenstein (WPBF) - Devin will send Q1/Q2 rate cards in Excel for upload (rounding flagged, market-level rounding once the December release is live); AE rate card defaults (weekly + quarterly, override-only view) and sellout-excl-no-charge metrics to be configured, with AE rate-card training in early January and ADA/Advertiser Insights in February (Rooms To Go used as the negotiation demo)." },
     { id: "fri-amcn-accountwide", day: "Friday", date: "2026-12-04", time: "12:30 PM ET", company: "AMC Networks (AMCN)", label: "Account-wide", attendees: "Christine Esser, Jason Baron, Cory Angerthal, Thomas Etheridge, and 4 others", lastCallNotes: "(Trello, 2026-11-20) Weekly check-in with Richard Bula, Thomas Etheridge, Pat Russo, Christine Esser and Robyn Goldman: QoQ pacing is strong (AMC up 16%) and the five-year tiered advertiser report is live; DR-for-ADU swap analysis is blocked until liability data (including manual deal corrections in WideOrbit) is reconciled, so Jacob will compare his rolling quarterly liability export with Tom's and finalize global advertiser views with Jason." }
   ];
 
-  const EXTERNAL_DATA = { lastSyncedAt: '2026-12-01' };
+  const EXTERNAL_DATA = { lastSyncedAt: '2026-12-02' };
 
   function buildMarkets(companyName) {
     const callData = MARKET_CALL_DATA[companyName] || {};
