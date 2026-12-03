@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-02T09:25:25-05:00",
-  "generatedDate": "2026-12-02",
+  "generatedAt": "2026-12-03T11:53:51-05:00",
+  "generatedDate": "2026-12-03",
   "source": "RateOptics segment DB (rateoptics.vw_events_summary) via usage skills",
   "period": "2026-01-01 to date",
   "notes": "daysActive = unique-days-active skill; dataLoads = unique-data-loads skill, event_name = 'User Loaded Data' only. Markets are raw reporting_market_station values.",
@@ -9,12 +9,12 @@
       "companyName": "AMC Networks",
       "markets": {
         "(none)": {
-          "daysActive": 125,
-          "dataLoads": 75
+          "daysActive": 123,
+          "dataLoads": 73
         },
         "National": {
-          "daysActive": 144,
-          "dataLoads": 128
+          "daysActive": 149,
+          "dataLoads": 132
         }
       },
       "monthly": {
@@ -63,8 +63,8 @@
           "dataLoads": 21
         },
         "2026-12": {
-          "daysActive": 1,
-          "dataLoads": 0
+          "daysActive": 4,
+          "dataLoads": 2
         }
       }
     },
@@ -139,40 +139,40 @@
           "dataLoads": 549
         },
         "Albany, NY": {
-          "daysActive": 1029,
-          "dataLoads": 6139
+          "daysActive": 1035,
+          "dataLoads": 6168
         },
         "Amarillo, TX": {
-          "daysActive": 648,
-          "dataLoads": 3632
+          "daysActive": 653,
+          "dataLoads": 3657
         },
         "Asheville, NC": {
-          "daysActive": 116,
-          "dataLoads": 464
+          "daysActive": 118,
+          "dataLoads": 471
         },
         "Austin, TX": {
-          "daysActive": 438,
-          "dataLoads": 928
+          "daysActive": 440,
+          "dataLoads": 934
         },
         "Bakersfield, CA": {
-          "daysActive": 887,
-          "dataLoads": 11463
+          "daysActive": 892,
+          "dataLoads": 11528
         },
         "Baltimore, MD": {
-          "daysActive": 845,
-          "dataLoads": 4046
+          "daysActive": 852,
+          "dataLoads": 4077
         },
         "Beaumont, TX": {
           "daysActive": 45,
           "dataLoads": 155
         },
         "Birmingham, AL": {
-          "daysActive": 541,
-          "dataLoads": 1296
+          "daysActive": 543,
+          "dataLoads": 1298
         },
         "Boise, ID": {
-          "daysActive": 937,
-          "dataLoads": 4711
+          "daysActive": 941,
+          "dataLoads": 4722
         },
         "Buffalo, NY": {
           "daysActive": 114,
@@ -187,20 +187,20 @@
           "dataLoads": 586
         },
         "Charleston, SC": {
-          "daysActive": 44,
-          "dataLoads": 65
+          "daysActive": 45,
+          "dataLoads": 67
         },
         "Charleston, WV": {
-          "daysActive": 223,
-          "dataLoads": 753
+          "daysActive": 224,
+          "dataLoads": 762
         },
         "Chattanooga, TN": {
-          "daysActive": 450,
-          "dataLoads": 2495
+          "daysActive": 453,
+          "dataLoads": 2506
         },
         "Cincinnati, OH": {
-          "daysActive": 485,
-          "dataLoads": 3437
+          "daysActive": 487,
+          "dataLoads": 3476
         },
         "Columbia, MO": {
           "daysActive": 184,
@@ -211,12 +211,12 @@
           "dataLoads": 94
         },
         "Columbus, OH": {
-          "daysActive": 308,
-          "dataLoads": 867
+          "daysActive": 310,
+          "dataLoads": 871
         },
         "Corpus Christi, TX": {
-          "daysActive": 528,
-          "dataLoads": 3069
+          "daysActive": 530,
+          "dataLoads": 3086
         },
         "Dayton, OH": {
           "daysActive": 242,
@@ -231,48 +231,48 @@
           "dataLoads": 547
         },
         "Eugene, OR": {
-          "daysActive": 199,
-          "dataLoads": 1313
+          "daysActive": 200,
+          "dataLoads": 1318
         },
         "Flint, MI": {
-          "daysActive": 66,
-          "dataLoads": 133
+          "daysActive": 68,
+          "dataLoads": 136
         },
         "Fresno, CA": {
-          "daysActive": 164,
-          "dataLoads": 589
+          "daysActive": 165,
+          "dataLoads": 593
         },
         "Gainesville, FL": {
-          "daysActive": 53,
-          "dataLoads": 86
+          "daysActive": 54,
+          "dataLoads": 87
         },
         "Grand Rapids, MI": {
-          "daysActive": 342,
-          "dataLoads": 1577
+          "daysActive": 345,
+          "dataLoads": 1613
         },
         "Green Bay, WI": {
           "daysActive": 115,
           "dataLoads": 201
         },
         "Greensboro, NC": {
-          "daysActive": 426,
-          "dataLoads": 896
+          "daysActive": 428,
+          "dataLoads": 902
         },
         "Greenville, NC": {
-          "daysActive": 629,
-          "dataLoads": 1359
+          "daysActive": 630,
+          "dataLoads": 1363
         },
         "Harrisburg, PA": {
-          "daysActive": 248,
-          "dataLoads": 568
+          "daysActive": 250,
+          "dataLoads": 574
         },
         "Johnstown, PA": {
           "daysActive": 34,
           "dataLoads": 149
         },
         "Las Vegas, NV": {
-          "daysActive": 54,
-          "dataLoads": 100
+          "daysActive": 55,
+          "dataLoads": 102
         },
         "Lincoln, NE": {
           "daysActive": 175,
@@ -299,8 +299,8 @@
           "dataLoads": 132
         },
         "Missoula, MT": {
-          "daysActive": 116,
-          "dataLoads": 275
+          "daysActive": 117,
+          "dataLoads": 276
         },
         "Mobile, AL": {
           "daysActive": 138,
@@ -311,8 +311,8 @@
           "dataLoads": 59
         },
         "Nashville, TN": {
-          "daysActive": 183,
-          "dataLoads": 663
+          "daysActive": 184,
+          "dataLoads": 665
         },
         "Norfolk, VA": {
           "daysActive": 105,
@@ -323,12 +323,12 @@
           "dataLoads": 648
         },
         "Omaha, NE": {
-          "daysActive": 63,
-          "dataLoads": 128
+          "daysActive": 64,
+          "dataLoads": 133
         },
         "Pensacola, FL": {
-          "daysActive": 175,
-          "dataLoads": 231
+          "daysActive": 176,
+          "dataLoads": 234
         },
         "Pittsburgh, PA": {
           "daysActive": 89,
@@ -339,28 +339,28 @@
           "dataLoads": 303
         },
         "Portland, OR": {
-          "daysActive": 620,
-          "dataLoads": 3022
+          "daysActive": 625,
+          "dataLoads": 3032
         },
         "Providence, RI": {
-          "daysActive": 918,
-          "dataLoads": 2272
+          "daysActive": 922,
+          "dataLoads": 2280
         },
         "Raleigh, NC": {
           "daysActive": 26,
           "dataLoads": 41
         },
         "Redding, CA": {
-          "daysActive": 82,
-          "dataLoads": 223
+          "daysActive": 84,
+          "dataLoads": 227
         },
         "Reno, NV": {
-          "daysActive": 116,
-          "dataLoads": 442
+          "daysActive": 117,
+          "dataLoads": 445
         },
         "Richmond, VA": {
-          "daysActive": 997,
-          "dataLoads": 3481
+          "daysActive": 1006,
+          "dataLoads": 3524
         },
         "Roanoke/Lynchburg, VA": {
           "daysActive": 399,
@@ -371,20 +371,20 @@
           "dataLoads": 210
         },
         "Salt Lake City, UT": {
-          "daysActive": 498,
-          "dataLoads": 1042
+          "daysActive": 499,
+          "dataLoads": 1044
         },
         "San Antonio, TX": {
-          "daysActive": 289,
-          "dataLoads": 868
+          "daysActive": 291,
+          "dataLoads": 873
         },
         "Savannah, GA": {
           "daysActive": 70,
           "dataLoads": 188
         },
         "Seattle, WA (TV)": {
-          "daysActive": 36,
-          "dataLoads": 63
+          "daysActive": 38,
+          "dataLoads": 67
         },
         "Sioux City, IA": {
           "daysActive": 71,
@@ -392,55 +392,55 @@
         },
         "South Bend, IN": {
           "daysActive": 105,
-          "dataLoads": 252
+          "dataLoads": 257
         },
         "St. Louis, MO": {
           "daysActive": 3,
           "dataLoads": 4
         },
         "Steubenville, OH": {
-          "daysActive": 198,
-          "dataLoads": 929
+          "daysActive": 199,
+          "dataLoads": 930
         },
         "Syracuse, NY": {
           "daysActive": 86,
           "dataLoads": 319
         },
         "Tallahassee, FL": {
-          "daysActive": 304,
-          "dataLoads": 2207
+          "daysActive": 305,
+          "dataLoads": 2208
         },
         "Toledo, OH": {
           "daysActive": 491,
           "dataLoads": 1979
         },
         "Traverse City, MI": {
-          "daysActive": 474,
-          "dataLoads": 2588
+          "daysActive": 478,
+          "dataLoads": 2606
         },
         "Tri Cities, TN": {
           "daysActive": 136,
           "dataLoads": 764
         },
         "Tulsa, OK": {
-          "daysActive": 181,
-          "dataLoads": 551
+          "daysActive": 183,
+          "dataLoads": 560
         },
         "Washington, DC": {
-          "daysActive": 738,
-          "dataLoads": 1569
+          "daysActive": 743,
+          "dataLoads": 1580
         },
         "West Palm Beach, FL": {
-          "daysActive": 366,
-          "dataLoads": 817
+          "daysActive": 367,
+          "dataLoads": 818
         },
         "Wichita, KS": {
-          "daysActive": 227,
-          "dataLoads": 850
+          "daysActive": 230,
+          "dataLoads": 879
         },
         "Wilkes-Barre, PA": {
-          "daysActive": 371,
-          "dataLoads": 1949
+          "daysActive": 372,
+          "dataLoads": 1951
         },
         "Yakima, WA": {
           "daysActive": 3,
@@ -493,8 +493,8 @@
           "dataLoads": 4520
         },
         "2026-12": {
-          "daysActive": 68,
-          "dataLoads": 304
+          "daysActive": 174,
+          "dataLoads": 796
         }
       }
     },
@@ -518,16 +518,16 @@
           "dataLoads": 225
         },
         "BURLINGTON-PLATTSBURGH ": {
-          "daysActive": 899,
-          "dataLoads": 2512
+          "daysActive": 911,
+          "dataLoads": 2551
         },
         "CINCINNATI ": {
-          "daysActive": 148,
-          "dataLoads": 353
+          "daysActive": 152,
+          "dataLoads": 366
         },
         "DES MOINES-AMES ": {
-          "daysActive": 90,
-          "dataLoads": 161
+          "daysActive": 92,
+          "dataLoads": 163
         },
         "FT.SMITH-FAY-SPRNGOL-RGRS ": {
           "daysActive": 15,
@@ -574,12 +574,12 @@
           "dataLoads": 111
         },
         "Multi-Market": {
-          "daysActive": 80,
-          "dataLoads": 174
+          "daysActive": 81,
+          "dataLoads": 175
         },
         "NEW ORLEANS ": {
-          "daysActive": 320,
-          "dataLoads": 602
+          "daysActive": 322,
+          "dataLoads": 606
         },
         "OMAHA ": {
           "daysActive": 6,
@@ -590,10 +590,10 @@
           "dataLoads": 31
         },
         "PITTSBURGH ": {
-          "daysActive": 531,
-          "dataLoads": 1518
+          "daysActive": 535,
+          "dataLoads": 1529
         },
-        "PORTLAND-AUBURN": {
+        "PORTLAND-AUBURN ": {
           "daysActive": 67,
           "dataLoads": 136
         },
@@ -660,8 +660,8 @@
           "dataLoads": 742
         },
         "2026-12": {
-          "daysActive": 18,
-          "dataLoads": 70
+          "daysActive": 43,
+          "dataLoads": 140
         }
       }
     },
@@ -669,8 +669,8 @@
       "companyName": "Entravision Communications",
       "markets": {
         "(none)": {
-          "daysActive": 275,
-          "dataLoads": 1248
+          "daysActive": 222,
+          "dataLoads": 896
         },
         "Albuquerque": {
           "daysActive": 1,
@@ -685,8 +685,8 @@
           "dataLoads": 4
         },
         "Las Vegas": {
-          "daysActive": 129,
-          "dataLoads": 331
+          "daysActive": 130,
+          "dataLoads": 332
         },
         "Los Angeles": {
           "daysActive": 6,
@@ -697,8 +697,8 @@
           "dataLoads": 8
         },
         "Multi-Market": {
-          "daysActive": 1187,
-          "dataLoads": 5334
+          "daysActive": 1247,
+          "dataLoads": 5705
         },
         "Phoenix": {
           "daysActive": 68,
@@ -755,8 +755,8 @@
           "dataLoads": 298
         },
         "2026-12": {
-          "daysActive": 3,
-          "dataLoads": 36
+          "daysActive": 11,
+          "dataLoads": 56
         }
       }
     },
@@ -874,8 +874,8 @@
           "dataLoads": 1
         },
         "Ft. Myers": {
-          "daysActive": 72,
-          "dataLoads": 175
+          "daysActive": 73,
+          "dataLoads": 176
         }
       },
       "monthly": {
@@ -914,6 +914,10 @@
         "2026-11": {
           "daysActive": 9,
           "dataLoads": 19
+        },
+        "2026-12": {
+          "daysActive": 1,
+          "dataLoads": 1
         }
       }
     },
