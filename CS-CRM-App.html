@@ -133,6 +133,11 @@
   const TIERS = ['Enterprise', 'Mid-Market', 'SMB'];
   const HEALTH_SCORES = ['Green', 'Yellow', 'Red'];
 
+  // SCHEDULED SYNC NOTE (2026-12-07): usage-data.json on main is generatedDate 2026-12-03, not today (no PC usage pull committed for
+  // 12/07 as of ~08:10 ET), so it was not used. Fallback "Weekly Usage Review - Master.xlsx" was re-saved 2026-12-03 but its pivots and
+  // raw-data sample still only cover Jan-Oct 2026 (no November), so MARKET_USAGE_DATA and the usageDrop flags are unchanged. Trello: no new
+  // tracked touchpoints since 12/04 (only a Sinclair Open Items card and Cumulus/SiriusXM cards, not tracked). Outlook: 6 customer meetings
+  // this week. Jira: AMCN 6->7 (RO-11473), Sinclair 49->51 (RO-11474, RO-11475), Entravision 28->29 (RO-11474).
   // SCHEDULED SYNC NOTE (2026-12-04): usage-data.json on main is generatedDate 2026-12-03, not today (no PC usage pull committed for
   // 12/04 as of ~08:10 ET), so it was not used; no "Weekly Usage Review - Master.xlsx" saved after 2026-11-05 was found, so
   // MARKET_USAGE_DATA and the usageDrop flags are unchanged. Trello: no new touchpoints on tracked boards (only re-posted copies of the
@@ -634,12 +639,18 @@
   // Sinclair feedback in an update note; RO-11398 (rate card PDF, Resolved 12/03) names Hearst KETV/KCCI only as an unaffected example.
   // New RO-11466/11467/11468 are CMG ProposalPro tickets and RO-11471 (Tab after override) names no customer - not tracked. Others
   // unchanged. usageDrop unchanged (usage-data.json is dated 12/03, not today).
+  // Re-checked 2026-12-07: all 17 RO tickets updated since the 12/04 sync reviewed. AMCN 6->7 - new RO-11473 (all five AMCN channels failed
+  // the 12/04 pipeline in ReferenceRateTask after user deletions nulled override owners; hotfix). Sinclair 49->51 - new RO-11475 (Sinclair
+  // bulk rates transfer OOM-killed; no FinalRates.csv on 11/18, 11/27, 12/03, 12/04) and new RO-11474 (retire Sinclair GTOV and Entravision
+  // KCWT-TV from the channels pipeline). Entravision 28->29 - RO-11474. RO-10690 (Hearst DOW edit) moved to In Review, still open. RO-11442
+  // (Sinclair split rate card capability) was already resolved and never counted. RO-11477 is Audacy (not tracked); RO-11238/11095/11086/
+  // 11159/11382/11472/11476/11478/11479/11330/11154 name no tracked account. usageDrop unchanged (usage-data.json dated 12/03; workbook Jan-Oct only).
   const ACCOUNT_SYNC_META = {
-    "AMC Networks (AMCN)": { unresolvedTickets: 6, usageDrop: true },
+    "AMC Networks (AMCN)": { unresolvedTickets: 7, usageDrop: true },
     "Nexstar Media Group": { unresolvedTickets: 6, usageDrop: true },
-    "Sinclair Broadcast Group": { unresolvedTickets: 49, usageDrop: false },
+    "Sinclair Broadcast Group": { unresolvedTickets: 51, usageDrop: false },
     "Hearst Television": { unresolvedTickets: 83, usageDrop: false },
-    "Entravision Communications": { unresolvedTickets: 28, usageDrop: true },
+    "Entravision Communications": { unresolvedTickets: 29, usageDrop: true },
     "Gray Television": { unresolvedTickets: 29, usageDrop: true },
     "Paramount Global": { unresolvedTickets: 0, usageDrop: false },
     "Renda Broadcasting": { unresolvedTickets: 1, usageDrop: true },
@@ -717,6 +728,9 @@
   // Re-checked 2026-12-04: RO-11419 (Dynamic Rate Card "No data" after changing market) Done 12/03, so Sinclair Washington, DC and
   // West Palm Beach, FL have no open market-specific ticket left and are set to "". New Sinclair RO-11470 (WOMS export for view-only
   // roles) is account-wide - not mapped to a market.
+  // Re-checked 2026-12-07: new RO-11474 (retire Entravision KCWT-TV, a Rio Grande Valley station, from the channels pipeline) added to
+  // Entravision McAllen; its Sinclair half (GTOV) maps to no tracked Sinclair market row. New Sinclair RO-11475 (bulk rates transfer OOM) and
+  // AMCN RO-11473 (pipeline failure) are account-wide. No market ticket resolved since 12/04.
   const MARKET_TICKETS_DATA = {
     "AMC Networks (AMCN)": {},
     "Nexstar Media Group": {
@@ -768,7 +782,8 @@
       "Las Vegas": "RO-10685: Midday news showing wrong time block, already fixed for Las Vegas (asked to extend to other markets)",
       "Albuquerque": "RO-9867: WoW rate-increase insight over-flags; Albuquerque alone behaves correctly, but combining it with Denver over-counts",
       "Phoenix": "RO-8653: Matt wants a talent-fees tab (per-DJ endorsement fee) added to the rate card",
-      "El Paso": "RO-10352: Condense same-named Entravision programs into one, sell by time (KUNP)"
+      "El Paso": "RO-10352: Condense same-named Entravision programs into one, sell by time (KUNP)",
+      "McAllen": "RO-11474: Retire KCWT-TV from the channels pipeline - its WideOrbit spot/inventory feeds stopped after 9/01 (CW Plus moved off KCWT) and it fails GenerateRDS daily since 12/02"
     },
     "Gray Television": {
       "Omaha, NE": "RO-10365: WOWT needs half-hour programming condensed on the rate card; RO-10304: Gray wants to upload RateOptics rates into WOMS, meeting scheduled with a sales assistant",
@@ -880,15 +895,21 @@
   // Rebuilt 2026-12-04 from a fresh Outlook pull (Mon 2026-11-30 00:00 - Sat 2026-12-05 00:00 ET, 21 events, none cancelled): same 4
   // customer meetings kept (Sinclair Tue, Nexstar Champaign Wed, Entravision Office Hours Wed, AMCN Fri). No new Trello notes. Excluded:
   // internal (standups, 1:1, grooming, EB leave, PTO, Dr appt, focus/reminder blocks) and non-tracked (Cumulus).
-  const WEEKLY_GLANCE_MONDAY = '2026-11-30';
+  // Rebuilt 2026-12-07 from a fresh Outlook pull (Mon 2026-12-07 00:00 - Sat 2026-12-12 00:00 ET, 22 events, none cancelled): 6 customer
+  // meetings kept - Hearst Des Moines manager refresher (Mon) and Kelly Beeck's Weekly Rate Meeting (Wed), Sinclair (Tue), Hearst Harrisburg
+  // (Wed), AMCN (Fri), Hearst Burlington monthly touchbase (Fri). Excluded: internal (standups, 1:1, Customer Health Review, grooming, lunch &
+  // learn, EB leave, Sherry PTO, reminder blocks, holiday party) and non-tracked (Cumulus). No new Trello notes for these markets.
+  const WEEKLY_GLANCE_MONDAY = '2026-12-07';
   const WEEKLY_MEETINGS_DATA = [
-    { id: "tue-sinclair-accountwide", day: "Tuesday", date: "2026-12-01", time: "11:00 AM ET", company: "Sinclair Broadcast Group", label: "Account-wide", attendees: "Robert Lewis, Ryan Beinstein, Dominick Latorre, Ryan McCoy, Billy Robbins", lastCallNotes: "(Trello, 2026-12-01) Touchpoint with Robert Lewis, Ryan Beinstein and Billy Robbins: they welcomed rate-card auto-save (Savannah to post a Chameleon in-app message) and the Inventory Insights section-level breakout; Ryan and Robert will send a prioritized political-2028 list (stand-alone out-of-window candidate tier, 3-week sub-ranges within windows, rep-firm ingestion), the Sports rate card is enabled for SIM Team Leadership only for testing, and JT will walk Billy through Report Studio predicted sellout next Tuesday 10:30 AM." },
-    { id: "wed-nexstar-champaign", day: "Wednesday", date: "2026-12-02", time: "11:00 AM ET", company: "Nexstar Media Group", label: "Champaign", attendees: "Annette Fisher, Angie Salas, Wendy Glisson, A. Ritchie, E. Ramey", lastCallNotes: "2026-12-02 (Trello): Biweekly touchpoint with Wendy Glisson, Anne Bialeschki and Angie Salas (WCIA): they liked rate-card auto-save, the embedded Advertiser Details and the first AE Pacing draft in Report Studio; RA will add broadcast/core digital/DMS revenue buckets, last-year-by-quarter metrics and a per-AE Excel export, targeted for the next Tuesday release or the one after." },
-    { id: "wed-entravision-officehours", day: "Wednesday", date: "2026-12-02", time: "4:00 PM ET", company: "Entravision Communications", label: "Office Hours (all markets)", attendees: "Zachary Foster, Miranda Cowdrey, Carmen Sepulveda, Juan Navarro, and others", lastCallNotes: "(Trello, 2026-12-02) Office hours with Zack Foster: RateOptics usage is down as teams source rates from the Salesforce-integrated proposal builder (local AEs pitch two proposals a day); Zack will call Winter to gather per-market feedback on proposal rates and decide on a 2027 refresher email, and RA offered to meet with markets/SVPs to adjust rates in RateOptics." },
-    { id: "fri-amcn-accountwide", day: "Friday", date: "2026-12-04", time: "12:30 PM ET", company: "AMC Networks (AMCN)", label: "Account-wide", attendees: "Christine Esser, Jason Baron, Cory Angerthal, Thomas Etheridge, and 4 others", lastCallNotes: "(Trello, 2026-11-20) Weekly check-in with Richard Bula, Thomas Etheridge, Pat Russo, Christine Esser and Robyn Goldman: QoQ pacing is strong (AMC up 16%) and the five-year tiered advertiser report is live; DR-for-ADU swap analysis is blocked until liability data (including manual deal corrections in WideOrbit) is reconciled, so Jacob will compare his rolling quarterly liability export with Tom's and finalize global advertiser views with Jason." }
+    { id: "mon-hearst-desmoines-refresher", day: "Monday", date: "2026-12-07", time: "10:00 AM ET", company: "Hearst Television", label: "DES MOINES-AMES", attendees: "KCCI sales managers (no external invitees listed on the invite)", lastCallNotes: "2026-11-23 (Trello): Touchpoint with Kelly Beeck (KCCI) - Q1 programming is now loaded from CPS and she is restarting sales manager rate meetings; agreed a sales manager refresher (rate card + Rate Performance) on Dec 9 9am CT and an AE session (quarterly default card, Advertiser Insights, ADA) on Jan 5 4pm CT; Kelly to send the AE list for provisioning and reconnect with Pittsburgh on the WOMS rate load." },
+    { id: "tue-sinclair-accountwide", day: "Tuesday", date: "2026-12-08", time: "10:30 AM ET", company: "Sinclair Broadcast Group", label: "Account-wide", attendees: "Robert Lewis, Ryan Beinstein, Dominick Latorre, Ryan McCoy, Billy Robbins", lastCallNotes: "(Trello, 2026-12-01) Touchpoint with Robert Lewis, Ryan Beinstein and Billy Robbins: they welcomed rate-card auto-save (Savannah to post a Chameleon in-app message) and the Inventory Insights section-level breakout; Ryan and Robert will send a prioritized political-2028 list (stand-alone out-of-window candidate tier, 3-week sub-ranges within windows, rep-firm ingestion), the Sports rate card is enabled for SIM Team Leadership only for testing, and JT will walk Billy through Report Studio predicted sellout next Tuesday 10:30 AM." },
+    { id: "wed-hearst-desmoines-ratemeeting", day: "Wednesday", date: "2026-12-09", time: "10:00 AM ET", company: "Hearst Television", label: "DES MOINES-AMES", attendees: "Kelly Beeck, Brian Sather, Jerry Hoehle, Anthony Bonanno", lastCallNotes: "2026-11-23 (Trello): Touchpoint with Kelly Beeck (KCCI) - Q1 programming is now loaded from CPS and she is restarting sales manager rate meetings; agreed a sales manager refresher (rate card + Rate Performance) on Dec 9 9am CT and an AE session (quarterly default card, Advertiser Insights, ADA) on Jan 5 4pm CT; Kelly to send the AE list for provisioning and reconnect with Pittsburgh on the WOMS rate load." },
+    { id: "wed-hearst-harrisburg", day: "Wednesday", date: "2026-12-09", time: "1:00 PM ET", company: "Hearst Television", label: "HARRISBURG-LNCSTR-lEB-YORK", attendees: "Ben Warntz", lastCallNotes: "2026-11-25 (Outlook): 'RateOptics Touchpoint | Hearst Harrisburg' held with Ben Warntz; no Trello notes logged. Same-day Jira RO-11438 records Ben's ask to change some Sat/Sun programming to Sunday-only, which the rate card's edit feature no longer allows. Last detailed notes (Trello, 10/28): rate card restructure - swing-break inventory folded into Prime A and a Q2 five-tier card generated with agreed multipliers." },
+    { id: "fri-amcn-accountwide", day: "Friday", date: "2026-12-11", time: "12:30 PM ET", company: "AMC Networks (AMCN)", label: "Account-wide", attendees: "Christine Esser, Jason Baron, Cory Angerthal, Thomas Etheridge, and 4 others", lastCallNotes: "(Trello, 2026-11-20) Weekly check-in with Richard Bula, Thomas Etheridge, Pat Russo, Christine Esser and Robyn Goldman: QoQ pacing is strong (AMC up 16%) and the five-year tiered advertiser report is live; DR-for-ADU swap analysis is blocked until liability data (including manual deal corrections in WideOrbit) is reconciled, so Jacob will compare his rolling quarterly liability export with Tom's and finalize global advertiser views with Jason." },
+    { id: "fri-hearst-burlington", day: "Friday", date: "2026-12-11", time: "2:00 PM ET", company: "Hearst Television", label: "BURLINGTON-PLATTSBURGH", attendees: "Jill Soulia, Pat Gram", lastCallNotes: "2026-11-18 (Trello): WOMS session with Monica Thomas - she hand-keys RateOptics rates into a quarterly WOMS card every 1-2 weeks; since WOMS only ingests weekly XML (and switching a live card to weekly zeroes rates), she will pilot the export/map/import flow on a future quarter (Q2/Q3) and check with WTAE's Lauren Finkel, while Savannah emails a step-by-step guide and sets submit = close/P3 + 20%." }
   ];
 
-  const EXTERNAL_DATA = { lastSyncedAt: '2026-12-04' };
+  const EXTERNAL_DATA = { lastSyncedAt: '2026-12-07' };
 
   function buildMarkets(companyName) {
     const callData = MARKET_CALL_DATA[companyName] || {};
