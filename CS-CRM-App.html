@@ -133,6 +133,11 @@
   const TIERS = ['Enterprise', 'Mid-Market', 'SMB'];
   const HEALTH_SCORES = ['Green', 'Yellow', 'Red'];
 
+  // SCHEDULED SYNC NOTE (2026-12-11): usage-data.json on main is generatedDate 2026-12-03, not today, so it was not used; no
+  // "Weekly Usage Review - Master.xlsx" saved after the 2026-12-08 saves was found, so MARKET_USAGE_DATA and the usageDrop flags are
+  // unchanged. Trello: the only new cards are 12/10 re-posts of the 12/09 Hearst Des Moines and Harrisburg touchpoints (same content).
+  // Outlook: new Thu 12/10 'Quick RateOptics Sync | Nexstar Indy' with Michelle Kenney - 7 customer meetings this week; Nexstar
+  // Indianapolis call entry updated from it. Jira: no count changes.
   // SCHEDULED SYNC NOTE (2026-12-10): usage-data.json on main is generatedDate 2026-12-03, not today, so it was not used; no
   // "Weekly Usage Review - Master.xlsx" saved after the 2026-12-08 saves already used yesterday was found, so MARKET_USAGE_DATA and the
   // usageDrop flags are unchanged. Trello: new 12/09 Hearst touchpoint cards for Des Moines (Kelly Beeck/Anthony Bonanno) and Harrisburg
@@ -500,7 +505,7 @@
     },
     "Nexstar Media Group": {
       "Champaign": "2026-12-02 (Trello): Biweekly touchpoint with Wendy Glisson, Anne Bialeschki and Angie Salas (WCIA): they liked rate-card auto-save, the embedded Advertiser Details and the first AE Pacing draft in Report Studio; RA will add broadcast/core digital/DMS revenue buckets, last-year-by-quarter metrics and a per-AE Excel export, targeted for the next Tuesday release or the one after.",
-      "Indianapolis": "2026-11-06 (Outlook): 'RateOptics Bi-Weekly | Nexstar Indianapolis' held with Michelle Kenney, Jason Bean and Aaron Crone; no notes logged yet. The previous 10/23 call (Trello) was cut short by Aaron because of political load and log finalization. It also noted that Champaign stopped using RateOptics-set Q1 rates and started building its own rate cards while the Nexstar contract is still unsigned.",
+      "Indianapolis": "2026-12-10 (Outlook): 'Quick RateOptics Sync | Nexstar Indy' held with Michelle Kenney; no notes logged yet. Previous entry (Outlook, 11/06): 'RateOptics Bi-Weekly | Nexstar Indianapolis' with Michelle Kenney, Jason Bean and Aaron Crone, also with no notes; the last detailed call (Trello, 10/23) was cut short by Aaron because of political load and log finalization.",
       "Myrtle Beach": "2026-11-17 (Trello): Touchpoint with Matt Bowman and Jeff Taylor (WBTW) - Matt is reworking tier multipliers because past submit rates ran 3-4x above actual closes (e.g. 7-8a Level 2 at $540 vs ~$170-200 closes) and will share a finalized Q2 card once Nexstar corporate guidance is confirmed; sports stays on overrides with a $1,000 placeholder for the NCAA March Madness bracket preview, and the new CW affiliate will be priced once its history is available.",
       "Tampa": "2026-09-03 (Outlook): 'RateOptics Budget Builder | Nexstar Tampa' meeting with the WFLA Tampa team (klastra, thill, JMurrell, DPoole, JNesbitt); organizer smedley, also attended by EBond, sstephens, JTownsend. (Prior meetings in the thread: Training & Feedback 08/05, Training 07/16, Kickoff 06/25 - 09/03 is the most recent.)"
     }
@@ -680,6 +685,10 @@
   // Paramount only as unaffected and Sinclair as unchecked - not counted for them. RO-11181 (WOMS wizard, WTAE example) Won't Do 12/09 was
   // never in the Hearst count. RO-11487/11489/11490/11491 name no tracked account. Raw text ~ "Hearst" now returns 79 (count kept on the
   // established basis). usageDrop unchanged.
+  // Re-checked 2026-12-11: all RO tickets created/resolved since the 12/10 sync reviewed. No count changes - RO-11415 (Athena GetWorkGroup
+  // throttling, Testing Required 12/10) only uses a Sinclair job as an example of a platform-wide incident and was never counted; RO-10707
+  // (Done) and new RO-11494 (RA admin can't delete a HIP report) name no tracked account; RO-10282/RO-11159 status changes only. Raw
+  // text ~ "Sinclair" returns 53 (count kept at 50 on the established basis). usageDrop unchanged.
   const ACCOUNT_SYNC_META = {
     "AMC Networks (AMCN)": { unresolvedTickets: 7, usageDrop: false },
     "Nexstar Media Group": { unresolvedTickets: 6, usageDrop: false },
@@ -773,6 +782,8 @@
   // market. No market ticket resolved since 12/07 - no entries changed.
   // Re-checked 2026-12-09: RO-11475 (Sinclair, resolved) and RO-10282 (Entravision, resolved) were never mapped to a market; new
   // RO-11482..RO-11486 name no tracked account - no entries changed.
+  // Re-checked 2026-12-11: no market ticket resolved and no new market-specific tickets since 12/10 (RO-11494 names no customer) - no
+  // entries changed.
   const MARKET_TICKETS_DATA = {
     "AMC Networks (AMCN)": {},
     "Nexstar Media Group": {
@@ -950,17 +961,21 @@
   // Rebuilt 2026-12-10 from a fresh Outlook pull (Mon 2026-12-07 00:00 - Sat 2026-12-12 00:00 ET, 22 events): the same 6 customer meetings
   // with unchanged times and rosters; internal/non-tracked (Cumulus) and the cancelled Lunch & Learn excluded. Des Moines and Harrisburg
   // lastCallNotes updated from the new 12/09 Trello cards.
+  // Rebuilt 2026-12-11 from a fresh Outlook pull (Mon 2026-12-07 00:00 - Sat 2026-12-12 00:00 ET, 21 events): the same 6 customer meetings
+  // plus a new Thu 12/10 'Quick RateOptics Sync | Nexstar Indy' (Michelle Kenney) - 7 total. Harrisburg's invite now also lists David
+  // Emlett. Internal (standups, grooming, EB leave, Sherry PTO, reminders, focus time, holiday party) and the cancelled Lunch & Learn excluded.
   const WEEKLY_GLANCE_MONDAY = '2026-12-07';
   const WEEKLY_MEETINGS_DATA = [
     { id: "mon-hearst-desmoines-refresher", day: "Monday", date: "2026-12-07", time: "10:00 AM ET", company: "Hearst Television", label: "DES MOINES-AMES", attendees: "KCCI sales managers (no external invitees listed on the invite)", lastCallNotes: "2026-12-09 (Trello): Rate meeting with Kelly Beeck and Anthony Bonanno (KCCI) - they liked the default-loaded rate card, auto-save and Advertiser Insights (a Ford deep-dive showed AUR rising from ~$94 to ~$130 excluding no-charge); Savannah will re-run rate entry for missing NCAA rates, re-enter Kelly's Excel card to restore the Level 3 anchor/multipliers, check market-specific rounding and set up a Nexstar-style AE Pacing report, while Kelly resends her latest card. Next call Mon Jan 4, 2 PM ET." },
     { id: "tue-sinclair-accountwide", day: "Tuesday", date: "2026-12-08", time: "10:30 AM ET", company: "Sinclair Broadcast Group", label: "Account-wide", attendees: "Robert Lewis, Ryan Beinstein, Dominick Latorre, Ryan McCoy, Billy Robbins", lastCallNotes: "(Trello, 2026-12-01) Touchpoint with Robert Lewis, Ryan Beinstein and Billy Robbins: they welcomed rate-card auto-save (Savannah to post a Chameleon in-app message) and the Inventory Insights section-level breakout; Ryan and Robert will send a prioritized political-2028 list (stand-alone out-of-window candidate tier, 3-week sub-ranges within windows, rep-firm ingestion), the Sports rate card is enabled for SIM Team Leadership only for testing, and JT will walk Billy through Report Studio predicted sellout next Tuesday 10:30 AM." },
     { id: "wed-hearst-desmoines-ratemeeting", day: "Wednesday", date: "2026-12-09", time: "10:00 AM ET", company: "Hearst Television", label: "DES MOINES-AMES", attendees: "Kelly Beeck, Brian Sather, Jerry Hoehle, Anthony Bonanno", lastCallNotes: "2026-12-09 (Trello): Rate meeting with Kelly Beeck and Anthony Bonanno (KCCI) - they liked the default-loaded rate card, auto-save and Advertiser Insights (a Ford deep-dive showed AUR rising from ~$94 to ~$130 excluding no-charge); Savannah will re-run rate entry for missing NCAA rates, re-enter Kelly's Excel card to restore the Level 3 anchor/multipliers, check market-specific rounding and set up a Nexstar-style AE Pacing report, while Kelly resends her latest card. Next call Mon Jan 4, 2 PM ET." },
-    { id: "wed-hearst-harrisburg", day: "Wednesday", date: "2026-12-09", time: "1:00 PM ET", company: "Hearst Television", label: "HARRISBURG-LNCSTR-lEB-YORK", attendees: "Ben Warntz", lastCallNotes: "2026-12-09 (Trello): Touchpoint with Ben Warntz (WGAL) - Ben is editing Prime rates himself (some below RO recs for now) and hiding swing-break 8P-8P entries; Savannah scheduled a new Monday 7 AM weekly rate card report with A25-54/A35-64 impressions, will check whether Peacock/All Screen sports inventory is in the raw data, give Dave Emlett edit access and remove departed users, and Ben will connect with Pittsburgh (Lauren Finkel/DJ) on the WOMS export process." },
+    { id: "wed-hearst-harrisburg", day: "Wednesday", date: "2026-12-09", time: "1:00 PM ET", company: "Hearst Television", label: "HARRISBURG-LNCSTR-lEB-YORK", attendees: "Ben Warntz, David Emlett", lastCallNotes: "2026-12-09 (Trello): Touchpoint with Ben Warntz (WGAL) - Ben is editing Prime rates himself (some below RO recs for now) and hiding swing-break 8P-8P entries; Savannah scheduled a new Monday 7 AM weekly rate card report with A25-54/A35-64 impressions, will check whether Peacock/All Screen sports inventory is in the raw data, give Dave Emlett edit access and remove departed users, and Ben will connect with Pittsburgh (Lauren Finkel/DJ) on the WOMS export process." },
+    { id: "thu-nexstar-indianapolis", day: "Thursday", date: "2026-12-10", time: "10:00 AM ET", company: "Nexstar Media Group", label: "Indianapolis", attendees: "Michelle Kenney", lastCallNotes: "2026-12-10 (Outlook): 'Quick RateOptics Sync | Nexstar Indy' held with Michelle Kenney; no notes logged yet. Previous entry (Outlook, 11/06): 'RateOptics Bi-Weekly | Nexstar Indianapolis' with Michelle Kenney, Jason Bean and Aaron Crone, also with no notes; the last detailed call (Trello, 10/23) was cut short by Aaron because of political load and log finalization." },
     { id: "fri-amcn-accountwide", day: "Friday", date: "2026-12-11", time: "12:30 PM ET", company: "AMC Networks (AMCN)", label: "Account-wide", attendees: "Christine Esser, Jason Baron, Cory Angerthal, Thomas Etheridge, and 4 others", lastCallNotes: "(Trello, 2026-11-20) Weekly check-in with Richard Bula, Thomas Etheridge, Pat Russo, Christine Esser and Robyn Goldman: QoQ pacing is strong (AMC up 16%) and the five-year tiered advertiser report is live; DR-for-ADU swap analysis is blocked until liability data (including manual deal corrections in WideOrbit) is reconciled, so Jacob will compare his rolling quarterly liability export with Tom's and finalize global advertiser views with Jason." },
     { id: "fri-hearst-burlington", day: "Friday", date: "2026-12-11", time: "2:00 PM ET", company: "Hearst Television", label: "BURLINGTON-PLATTSBURGH", attendees: "Jill Soulia, Pat Gram", lastCallNotes: "2026-11-18 (Trello): WOMS session with Monica Thomas - she hand-keys RateOptics rates into a quarterly WOMS card every 1-2 weeks; since WOMS only ingests weekly XML (and switching a live card to weekly zeroes rates), she will pilot the export/map/import flow on a future quarter (Q2/Q3) and check with WTAE's Lauren Finkel, while Savannah emails a step-by-step guide and sets submit = close/P3 + 20%." }
   ];
 
-  const EXTERNAL_DATA = { lastSyncedAt: '2026-12-10' };
+  const EXTERNAL_DATA = { lastSyncedAt: '2026-12-11' };
 
   function buildMarkets(companyName) {
     const callData = MARKET_CALL_DATA[companyName] || {};
