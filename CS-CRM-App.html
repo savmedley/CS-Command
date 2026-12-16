@@ -133,6 +133,11 @@
   const TIERS = ['Enterprise', 'Mid-Market', 'SMB'];
   const HEALTH_SCORES = ['Green', 'Yellow', 'Red'];
 
+  // SCHEDULED SYNC NOTE (2026-12-16): usage-data.json on main is generatedDate 2026-12-03, not today, so it was not used; no
+  // "Weekly Usage Review - Master.xlsx" saved after the 2026-12-08 saves was found, so MARKET_USAGE_DATA and the usageDrop flags are
+  // unchanged. Trello: new 12/15 cards for Entravision Monterey and Gray Omaha (MARKET_CALL_DATA updated) and a Sinclair account-wide 12/15
+  // touchpoint. Outlook: 10 customer meetings this week (rebuilt). Jira: Atlassian connector unreachable - ticket delta taken from Glean's
+  // Jira index (AMCN 8->9, Sinclair 46->48, Hearst 85->86, Entravision 28->29; RO-11510 mapped to Sinclair Johnstown, PA).
   // SCHEDULED SYNC NOTE (2026-12-15): usage-data.json on main is generatedDate 2026-12-03, not today, so it was not used; no
   // "Weekly Usage Review - Master.xlsx" saved after the 2026-12-08 saves was found, so MARKET_USAGE_DATA and the usageDrop flags are
   // unchanged. Trello: no new touchpoint cards on any tracked board since 12/11 (none posted for Monday's Hearst Pittsburgh call), so
@@ -481,6 +486,8 @@
   // Re-checked 2026-12-02: the only new card is Sinclair's account-wide 12/01 touchpoint (Sinclair has no per-market entries). No entries changed.
   // Re-checked 2026-12-03: Nexstar Champaign advanced to its new 12/02 Trello card (AE Pacing review with Wendy/Anne/Angie). Entravision's new
   // 12/02 Office Hours card is account-wide (Zack Foster), so it only feeds the weekly meetings tab. No other new touchpoint cards.
+  // Re-checked 2026-12-16: Entravision Monterey and Gray Omaha advanced to their new 12/15 Trello touchpoint cards (Gray's was posted twice,
+  // same content). Sinclair's new 12/15 card is account-wide (SYM Team list), so it only feeds the weekly meetings tab.
   const MARKET_CALL_DATA = {
     "Hearst Television": {
       "BIRMINGHAM (ANN AND TUSC)": "2026-03-12 (Trello): A touchpoint card exists but has no description or comments logged - no substantive detail available.",
@@ -502,10 +509,10 @@
     "Entravision Communications": {
       "Denver": "2026-11-02 (Outlook): Recurring 'RateOptics Political Touchpoint | Entravision Denver' meeting held with Don Daboub and Pamela Cordero (both accepted) - weekly political cadence continues (also held 10/19, 10/12, 9/28, 9/21, 9/14); no detailed notes logged beyond the calendar entry.",
       "Las Vegas": "2026-11-02 (Trello): Weekly political-violations review with Christopher Jordan, Fanny Martinez and Octavio Garcia - radio was clean; TV Vegas had same-day 15s spots (McDonald's, IKEA) to review or pull before airing, and a Reno TV Kaiser spot at $30 vs a $50 rate is being moved later in the week; Savannah to send screenshots and Christopher to decide with Carla.",
-      "Monterey": "2026-11-23 (Outlook): 'RateOptics 2027 Rate Card Setup | Entravision Monterey' session held with Sean Stade; no notes logged yet. Prior session 11/09 ('Rate Optics - Monterey (2027 Priority Rate Card)') also had no notes. Last detailed notes (Trello, 10/12): Reconciled Spark proposal-pricing rates against RateOptics (Spark may only ingest 30s rates), corrected KSMS/KSCS political LUR rates to clear violations, and discussed a 2027 three-tier static rate card planned for after the political window closes."
+      "Monterey": "2026-12-15 (Trello): 2027 Q2 rate-card session with Sean Stade - after the copy bug was fixed, Q2 was copied from Q1 and most gaps (Prime, sports, KTJ-TV, overnights) were filled together, with KTJ-TV early-morning tiers widened to $5/$10/$20/$40 to stop duplicate tier rates; Sean attends company-wide Spark 2.0 training Thursday and will flag any rate-flow issues, and Savannah will investigate with Zach if Spark's fixed multipliers produce different rates."
     },
     "Gray Television": {
-      "Omaha, NE": "2026-10-22 (Trello): RateOptics University session to finalize the 2027 rate card - Karen's WOMS-built Q1 2027 card will be uploaded and copied to all 2027 quarters, key sports rates set (NBA regular season $225 minimum, Sunday Night Football $2,700, new NFL Wild Card/Divisional games $3,000), and new features demoed (rate card search bar, Advertiser Details, default rate card); Savannah to add new AEs, and Dan to schedule a post-election pricing strategy session and December AE training."
+      "Omaha, NE": "2026-12-15 (Trello): Touchpoint with Dan Tooker and Karen Thiel - revised the Q1 2027 four-tier P-code card (midday raised to $75, 6A accepted at $180 after rounding) and copied it to Q2-Q4 so the card stays consistent all year, with sports/news and close rates adjusted as needed; Dan is very satisfied, will review sports pricing and tighten rate-card distribution, and Savannah will report the screen-jumping seen during rate edits."
     },
     "Renda Broadcasting": {
       "Ft. Myers": "2026-11-11 (Outlook): 'RateOptics Check In and Updates - Renda' meeting held with Amber Morgerson; no detailed notes logged beyond the calendar entry (previous check-in was 2026-09-30)."
@@ -711,12 +718,18 @@
   // pipeline - daily failures since 12/08) and RO-11506 (Sinclair Export Rate Card usage report, Zendesk). New RO-11502 (Override Value message
   // cut off) is a generic UI bug only observed on Sinclair Baltimore in Test - not counted. RO-11439 (Resolved) was already out of the count;
   // RO-11332 (Done) uses Hearst/Gray/Sinclair only as examples. Raw text ~ "Sinclair" now returns 49. usageDrop unchanged.
+  // Re-checked 2026-12-16 (Atlassian MCP unreachable - delta built from Glean's Jira index of RO tickets updated 12/15-12/16, not a full JQL
+  // recount): AMCN 8->9 - new RO-11513 (Horizon Tracker: current + next quarter, add Joe Cummings). Sinclair 46->48 - RO-11506 Done 12/15;
+  // new RO-11508 (Lead Time Scorecard feedback), RO-11510 (new Johnstown stations WWCP/WATM) and RO-11509 (customer config for rate-card
+  // Excel layout, labeled Sinclair + Hearst). Hearst 85->86 - RO-11509. Entravision 28->29 - new RO-11514 (never recommend identical rates
+  // across P-code tiers; exempt P-code card from rate max), which cites Entravision's low-rate cards. New RO-11512 (screen jumps after rate
+  // changes) names no customer - not counted. usageDrop unchanged (usage-data.json dated 12/03; no workbook newer than the 12/08 saves).
   const ACCOUNT_SYNC_META = {
-    "AMC Networks (AMCN)": { unresolvedTickets: 8, usageDrop: false },
+    "AMC Networks (AMCN)": { unresolvedTickets: 9, usageDrop: false },
     "Nexstar Media Group": { unresolvedTickets: 7, usageDrop: false },
-    "Sinclair Broadcast Group": { unresolvedTickets: 46, usageDrop: true },
-    "Hearst Television": { unresolvedTickets: 85, usageDrop: false },
-    "Entravision Communications": { unresolvedTickets: 28, usageDrop: true },
+    "Sinclair Broadcast Group": { unresolvedTickets: 48, usageDrop: true },
+    "Hearst Television": { unresolvedTickets: 86, usageDrop: false },
+    "Entravision Communications": { unresolvedTickets: 29, usageDrop: true },
     "Gray Television": { unresolvedTickets: 29, usageDrop: true },
     "Paramount Global": { unresolvedTickets: 0, usageDrop: false },
     "Renda Broadcasting": { unresolvedTickets: 1, usageDrop: false },
@@ -812,6 +825,8 @@
   // (Done 12/14) and is set to "". RO-11194 (Testing Required) is also removed from Hearst Monterey, Orlando, Omaha, Kansas City and Tampa (the
   // last two now ""). New RO-11498 (retire KECA Eureka, KKTF Redding, ERLH Richmond) added to Eureka, CA, Redding, CA and Richmond, VA. New
   // RO-11506 (Sinclair usage report) is account-wide; RO-11502 (UI bug seen on Baltimore/WBFF in Test) is not market-specific.
+  // Re-checked 2026-12-16: new RO-11510 (Johnstown WWCP/WATM) added to Sinclair Johnstown, PA. RO-11508, RO-11509 (Sinclair/Hearst) and
+  // RO-11513 (AMCN) are account-wide; RO-11514 (Entravision) names no market. No other market entries changed.
   const MARKET_TICKETS_DATA = {
     "AMC Networks (AMCN)": {},
     "Nexstar Media Group": {
@@ -820,6 +835,7 @@
     },
     "Sinclair Broadcast Group": {
       "Chattanooga, TN": "",
+      "Johnstown, PA": "RO-11510: Set up the new Johnstown stations WWCP (FOX) and WATM (ABC) - populating their rate cards is Sinclair's top priority",
       "Redding, CA": "RO-11498: Retire KKTF (Redding) from the channels pipeline - Sinclair's feed no longer carries it and GenerateRDS has failed every weekday since 12/08",
       "Eureka, CA": "RO-11498: Retire KECA (Eureka) from the channels pipeline - Sinclair's feed no longer carries it and GenerateRDS has failed every weekday since 12/08",
       "Richmond, VA": "RO-11498: Retire ERLH (Richmond) from the channels pipeline - only one paid program left, so GenerateUiMetrics stops on its safety check (first failure 12/14)",
@@ -1004,22 +1020,27 @@
   // the other 11 recurred with unchanged times and rosters. Excluded: internal (standups, 1:1, RA Town Hall, EB leave, OOO, release-notes/CMLS
   // reminders, focus blocks, personal events), cancelled (Equity meeting, AI Investment Committee) and non-tracked (Cumulus, SXM ProposalPRO).
   // No new Trello notes for any of these markets.
+  // Rebuilt 2026-12-16 from a fresh Outlook pull (Mon 2026-12-14 00:00 - Sat 2026-12-19 00:00 ET, 29 events): 10 customer meetings kept.
+  // Tuesday's Nexstar Myrtle Beach and Hearst Orlando meetings no longer appear on the calendar (direct searches return nothing), so they were
+  // dropped; a new 'RateOptics Touchpoint | Hearst WTAE' (Pittsburgh) appears Wed 9:30 AM. Excluded: internal (standups, 1:1, RA Town Hall,
+  // EB leave, OOO, release-notes/CMLS reminders, focus blocks, personal event), cancelled (Equity meeting, AI Investment Committee) and
+  // non-tracked (Cumulus, SXM ProposalPRO). Gray Omaha, Entravision Monterey and Sinclair lastCallNotes now use the new 12/15 Trello cards;
+  // Champaign attendees refreshed from the current invite (WCIA: Glisson, Bialeschki, Salas, Ritchie, Ramey).
   const WEEKLY_GLANCE_MONDAY = '2026-12-14';
   const WEEKLY_MEETINGS_DATA = [
-    { id: "tue-sinclair-accountwide", day: "Tuesday", date: "2026-12-15", time: "11:00 AM ET", company: "Sinclair Broadcast Group", label: "Account-wide", attendees: "Robert Lewis, Ryan Beinstein, Dominick Latorre, Ryan McCoy, Billy Robbins", lastCallNotes: "(Trello, 2026-12-01) Touchpoint with Robert Lewis, Ryan Beinstein and Billy Robbins: they welcomed rate-card auto-save (Savannah to post a Chameleon in-app message) and the Inventory Insights section-level breakout; Ryan and Robert will send a prioritized political-2028 list (stand-alone out-of-window candidate tier, 3-week sub-ranges within windows, rep-firm ingestion), the Sports rate card is enabled for SIM Team Leadership only for testing, and JT will walk Billy through Report Studio predicted sellout next Tuesday 10:30 AM." },
-    { id: "tue-nexstar-myrtlebeach", day: "Tuesday", date: "2026-12-15", time: "12:00 PM ET", company: "Nexstar Media Group", label: "Myrtle Beach", attendees: "Jeff Taylor, Amy Bonnell, Matt Bowman", lastCallNotes: "2026-11-17 (Trello): Touchpoint with Matt Bowman and Jeff Taylor (WBTW) - Matt is reworking tier multipliers because past submit rates ran 3-4x above actual closes (e.g. 7-8a Level 2 at $540 vs ~$170-200 closes) and will share a finalized Q2 card once Nexstar corporate guidance is confirmed; sports stays on overrides with a $1,000 placeholder for the NCAA March Madness bracket preview, and the new CW affiliate will be priced once its history is available." },
-    { id: "tue-gray-omaha", day: "Tuesday", date: "2026-12-15", time: "1:00 PM ET", company: "Gray Television", label: "Omaha, NE", attendees: "Dan Tooker, Karen Thiel", lastCallNotes: "2026-10-22 (Trello): RateOptics University session to finalize the 2027 rate card - Karen's WOMS-built Q1 2027 card will be uploaded and copied to all 2027 quarters, key sports rates set (NBA regular season $225 minimum, Sunday Night Football $2,700, new NFL Wild Card/Divisional games $3,000), and new features demoed (rate card search bar, Advertiser Details, default rate card); Savannah to add new AEs, and Dan to schedule a post-election pricing strategy session and December AE training." },
-    { id: "tue-hearst-orlando", day: "Tuesday", date: "2026-12-15", time: "2:00 PM ET", company: "Hearst Television", label: "ORLANDO-DAYTONA BEACH-MELBOURNE", attendees: "Sam Johnson, Austin Shea", lastCallNotes: "2026-11-20 (Outlook): 'RateOptics Touchpoint | WKCF Orlando' was on the calendar (moved to 2:30 PM) with Austin Shea and Sam Johnson; no Trello notes were logged and a follow-up is booked for Tue 11/24. Last logged detail (Outlook, 09/22) had no notes either." },
-    { id: "tue-entravision-monterey", day: "Tuesday", date: "2026-12-15", time: "4:00 PM ET", company: "Entravision Communications", label: "Monterey", attendees: "Sean Stade", lastCallNotes: "2026-11-23 (Outlook): 'RateOptics 2027 Rate Card Setup | Entravision Monterey' session held with Sean Stade; no notes logged yet. Prior session 11/09 ('Rate Optics - Monterey (2027 Priority Rate Card)') also had no notes. Last detailed notes (Trello, 10/12): Reconciled Spark proposal-pricing rates against RateOptics (Spark may only ingest 30s rates), corrected KSMS/KSCS political LUR rates to clear violations, and discussed a 2027 three-tier static rate card planned for after the political window closes." },
+    { id: "tue-sinclair-accountwide", day: "Tuesday", date: "2026-12-15", time: "11:00 AM ET", company: "Sinclair Broadcast Group", label: "Account-wide", attendees: "Robert Lewis, Ryan Beinstein, Dominick Latorre, Ryan McCoy, Billy Robbins", lastCallNotes: "(Trello, 2026-12-15) Touchpoint with Robert Lewis (covering for Ryan): WOMS testing is going well after live walkthroughs, but four markets want the rate-card Excel export reverted to a filter-friendly format (banners kept in the UI); Revenue Analytics will populate the new Johnstown FOX/ABC rate cards (top priority), Jacob will investigate internal-break flagging and the mock WBFF sports card and email about stations missing from the feed (Eureka, Redding, Richmond), and Robert will discuss late-booked network spots in the forecast with Ryan after Christmas." },
+    { id: "tue-gray-omaha", day: "Tuesday", date: "2026-12-15", time: "1:00 PM ET", company: "Gray Television", label: "Omaha, NE", attendees: "Dan Tooker, Karen Thiel", lastCallNotes: "2026-12-15 (Trello): Touchpoint with Dan Tooker and Karen Thiel - revised the Q1 2027 four-tier P-code card (midday raised to $75, 6A accepted at $180 after rounding) and copied it to Q2-Q4 so the card stays consistent all year, with sports/news and close rates adjusted as needed; Dan is very satisfied, will review sports pricing and tighten rate-card distribution, and Savannah will report the screen-jumping seen during rate edits." },
+    { id: "tue-entravision-monterey", day: "Tuesday", date: "2026-12-15", time: "4:00 PM ET", company: "Entravision Communications", label: "Monterey", attendees: "Sean Stade", lastCallNotes: "2026-12-15 (Trello): 2027 Q2 rate-card session with Sean Stade - after the copy bug was fixed, Q2 was copied from Q1 and most gaps (Prime, sports, KTJ-TV, overnights) were filled together, with KTJ-TV early-morning tiers widened to $5/$10/$20/$40 to stop duplicate tier rates; Sean attends company-wide Spark 2.0 training Thursday and will flag any rate-flow issues, and Savannah will investigate with Zach if Spark's fixed multipliers produce different rates." },
+    { id: "wed-hearst-pittsburgh", day: "Wednesday", date: "2026-12-16", time: "9:30 AM ET", company: "Hearst Television", label: "Pittsburgh", attendees: "Lauren Finkel, DJ Cavanaugh", lastCallNotes: "2026-09-30 (Trello): Savannah and Lauren discussed migrating Hearst WTAE's programming from WAMS into RateOptics to minimize duplicate manual work; Lauren will send a Q1 Excel export as a fallback while Savannah confirms import options with JT." },
     { id: "wed-hearst-cincinnati", day: "Wednesday", date: "2026-12-16", time: "10:30 AM ET", company: "Hearst Television", label: "CINCINNATI", attendees: "Julie Gossard", lastCallNotes: "2026-11-20 (Trello): Touchpoint with Julie Gossard and Jeff Doerrer - AEs are submitting to ADA without issues and the new rate-card layout, Advertiser Details and in-card search landed well; Julie feels Q2 recs run high in prime and will finalize/send her Q2 card to be loaded and bound to the political primary card, Savannah will drop the stale 7:30p 'Access Hollywood' row (now WLWT News 5) from Q1 and set up weekly LUR violation emails ahead of the Kentucky primary." },
-    { id: "wed-nexstar-champaign", day: "Wednesday", date: "2026-12-16", time: "11:00 AM ET", company: "Nexstar Media Group", label: "Champaign", attendees: "Annette Fisher", lastCallNotes: "2026-12-02 (Trello): Biweekly touchpoint with Wendy Glisson, Anne Bialeschki and Angie Salas (WCIA): they liked rate-card auto-save, the embedded Advertiser Details and the first AE Pacing draft in Report Studio; RA will add broadcast/core digital/DMS revenue buckets, last-year-by-quarter metrics and a per-AE Excel export, targeted for the next Tuesday release or the one after." },
+    { id: "wed-nexstar-champaign", day: "Wednesday", date: "2026-12-16", time: "11:00 AM ET", company: "Nexstar Media Group", label: "Champaign", attendees: "Wendy Glisson, Anne Bialeschki, Angie Salas, A. Ritchie, E. Ramey", lastCallNotes: "2026-12-02 (Trello): Biweekly touchpoint with Wendy Glisson, Anne Bialeschki and Angie Salas (WCIA): they liked rate-card auto-save, the embedded Advertiser Details and the first AE Pacing draft in Report Studio; RA will add broadcast/core digital/DMS revenue buckets, last-year-by-quarter metrics and a per-AE Excel export, targeted for the next Tuesday release or the one after." },
     { id: "wed-hearst-burlington", day: "Wednesday", date: "2026-12-16", time: "2:00 PM ET", company: "Hearst Television", label: "BURLINGTON-PLATTSBURGH", attendees: "Jill Soulia, Pat Gram", lastCallNotes: "2026-11-18 (Trello): WOMS session with Monica Thomas - she hand-keys RateOptics rates into a quarterly WOMS card every 1-2 weeks; since WOMS only ingests weekly XML (and switching a live card to weekly zeroes rates), she will pilot the export/map/import flow on a future quarter (Q2/Q3) and check with WTAE's Lauren Finkel, while Savannah emails a step-by-step guide and sets submit = close/P3 + 20%." },
     { id: "wed-entravision-officehours", day: "Wednesday", date: "2026-12-16", time: "4:00 PM ET", company: "Entravision Communications", label: "Office Hours (all markets)", attendees: "Zachary Foster, Miranda Cowdrey, Carmen Sepulveda, Juan Navarro, and others", lastCallNotes: "(Trello, 2026-12-02) Office hours with Zack Foster: RateOptics usage is down as teams source rates from the Salesforce-integrated proposal builder (local AEs pitch two proposals a day); Zack will call Winter to gather per-market feedback on proposal rates and decide on a 2027 refresher email, and RA offered to meet with markets/SVPs to adjust rates in RateOptics." },
     { id: "fri-hearst-westpalm", day: "Friday", date: "2026-12-18", time: "10:00 AM ET", company: "Hearst Television", label: "WEST PALM BEACH-FT. PIERCE", attendees: "Danny Hastaba, Kristin Davin, Devin Horenstein", lastCallNotes: "2026-11-20 (Trello): Touchpoint with Devin Horenstein (WPBF) - Devin will send Q1/Q2 rate cards in Excel for upload (rounding flagged, market-level rounding once the December release is live); AE rate card defaults (weekly + quarterly, override-only view) and sellout-excl-no-charge metrics to be configured, with AE rate-card training in early January and ADA/Advertiser Insights in February (Rooms To Go used as the negotiation demo)." },
     { id: "fri-amcn-accountwide", day: "Friday", date: "2026-12-18", time: "12:30 PM ET", company: "AMC Networks (AMCN)", label: "Account-wide", attendees: "Christine Esser, Jason Baron, Cory Angerthal, Thomas Etheridge, and 4 others", lastCallNotes: "(Trello, 2026-12-11) Weekly check-in with Jason, Marc, Thomas, Nina, Pat, Richard and Christine: Q4 DR allocations are pacing toward full clearance and the new Report Assistant raw-data export landed well, but RateOptics' ~$38.8M Q4 projection vs. the ~$41.7M book figure in Jordan's report (~$3M gap) needs reconciling - Nina will review Jordan's methodology, Jacob will send Nina a PI-spot report proposal and fold spot-ranking/restriction checks into the planned seller-desk view, and Pat/Jacob will get Tyler Beckincourt access." }
   ];
 
-  const EXTERNAL_DATA = { lastSyncedAt: '2026-12-15' };
+  const EXTERNAL_DATA = { lastSyncedAt: '2026-12-16' };
 
   function buildMarkets(companyName) {
     const callData = MARKET_CALL_DATA[companyName] || {};
