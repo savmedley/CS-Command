@@ -133,6 +133,12 @@
   const TIERS = ['Enterprise', 'Mid-Market', 'SMB'];
   const HEALTH_SCORES = ['Green', 'Yellow', 'Red'];
 
+  // SCHEDULED SYNC NOTE (2026-12-18): usage-data.json on main is generatedDate 2026-12-03, not today, so it was not used; no
+  // "Weekly Usage Review - Master.xlsx" saved after the 2026-12-08 saves was found, so MARKET_USAGE_DATA and the usageDrop flags are
+  // unchanged. Trello: no new touchpoint cards (12/17 activity was only re-posts of the 12/16 cards already used), so MARKET_CALL_DATA is
+  // unchanged. Outlook: same 10 customer meetings this week (rebuilt; Thursday's Cumulus and SiriusXM meetings excluded). Jira: Atlassian
+  // connector unreachable - delta from Glean's Jira index (Gray 29->30: RO-11522 account-wide; Hearst 89->90: RO-11523 mapped to Milwaukee/WISN
+  // and the later-phase Comscore stations KQCA Sacramento, WAPT Jackson and WMOR Tampa).
   // SCHEDULED SYNC NOTE (2026-12-17): usage-data.json on main is generatedDate 2026-12-03, not today, so it was not used; no
   // "Weekly Usage Review - Master.xlsx" saved after the 2026-12-08 saves was found, so MARKET_USAGE_DATA and the usageDrop flags are
   // unchanged. Trello: new 12/16 cards for Hearst Pittsburgh, Cincinnati and Burlington and Nexstar Champaign (each posted twice, same
@@ -733,9 +739,9 @@
     "AMC Networks (AMCN)": { unresolvedTickets: 9, usageDrop: false },
     "Nexstar Media Group": { unresolvedTickets: 7, usageDrop: false },
     "Sinclair Broadcast Group": { unresolvedTickets: 48, usageDrop: true },
-    "Hearst Television": { unresolvedTickets: 89, usageDrop: false },
+    "Hearst Television": { unresolvedTickets: 90, usageDrop: false },
     "Entravision Communications": { unresolvedTickets: 29, usageDrop: true },
-    "Gray Television": { unresolvedTickets: 29, usageDrop: true },
+    "Gray Television": { unresolvedTickets: 30, usageDrop: true },
     "Paramount Global": { unresolvedTickets: 0, usageDrop: false },
     "Renda Broadcasting": { unresolvedTickets: 1, usageDrop: false },
     "Capitol Broadcasting Company": { unresolvedTickets: 2, usageDrop: false }
@@ -874,15 +880,16 @@
       "WEST PALM BEACH-FT. PIERCE": "RO-11166: Sports-program order jumped out of order after a data load, reported by Devin (WPBF)",
       "HARRISBURG-LNCSTR-lEB-YORK": "RO-10764: Wants CPM and impressions added to Rate Performance; RO-10528: Asking whether WGAL digital data exists in the WO feed",
       "KANSAS CITY": "",
-      "Milwaukee": "RO-11220: Jason Ferguson wants a custom report combining Inventory Insights + Advertiser Insights (CPM by program/daypart)",
+      "Milwaukee": "RO-11523: Load Comscore ratings for WISN (no ratings in RateOptics today); RO-11220: Jason Ferguson wants a custom report combining Inventory Insights + Advertiser Insights (CPM by program/daypart)",
       "GREENVILLE-SPARTANBURG-ASHEVILLE-ANDERSON": "",
       "Boston": "RO-10478: 2 of 3 Aida XML submissions errored for Hearst Boston (Nissan, Jordan's)",
       "New Orleans": "RO-10625: WDSU wants public political market-share data (Farros/AdImpact) ingested to track share vs. price",
       "OMAHA": "RO-2731: Override-and-save doubles the value (KETV); RO-2411: GenerateUiMetrics dev-environment failure (KETV); RO-2302: Enabling WOMS connections for pilot stations WKCF/KSBW/KETV (+1 more)",
-      "JACKSON, MS": "",
+      "JACKSON, MS": "RO-11523: Comscore ratings load for Hearst's Comscore stations (WISN first; KQCA, WAPT and WMOR in later tickets)",
       "BIRMINGHAM (ANN AND TUSC)": "",
       "FT.SMITH-FAY-SPRNGOL-RGRS": "RO-4524: 3 Hearst Wave-4 stations failing consistently since release, a watchdog bug (KHBS/KHOG)",
-      "TAMPA-ST. PETE (SARASOTA)": ""
+      "TAMPA-ST. PETE (SARASOTA)": "RO-11523: Comscore ratings load for Hearst's Comscore stations (WISN first; KQCA, WAPT and WMOR in later tickets)",
+      "SACRAMNTO-STKTON-MOOESTO": "RO-11523: Comscore ratings load for Hearst's Comscore stations (WISN first; KQCA, WAPT and WMOR in later tickets)"
     },
     "Entravision Communications": {
       "Denver": "RO-11255: Political Rate Card shows blank/out-of-order rates for KCEC (Denver); RO-11127: Day-of-week ordering wrong on the Denver political rate card; RO-10107: Don wants his sales assistants notified when he makes rate overrides; RO-9867: WoW rate-increase insight over-counts when Denver is combined with Albuquerque (+2 more)",
@@ -1052,7 +1059,7 @@
     { id: "fri-amcn-accountwide", day: "Friday", date: "2026-12-18", time: "12:30 PM ET", company: "AMC Networks (AMCN)", label: "Account-wide", attendees: "Christine Esser, Jason Baron, Cory Angerthal, Thomas Etheridge, and 4 others", lastCallNotes: "(Trello, 2026-12-11) Weekly check-in with Jason, Marc, Thomas, Nina, Pat, Richard and Christine: Q4 DR allocations are pacing toward full clearance and the new Report Assistant raw-data export landed well, but RateOptics' ~$38.8M Q4 projection vs. the ~$41.7M book figure in Jordan's report (~$3M gap) needs reconciling - Nina will review Jordan's methodology, Jacob will send Nina a PI-spot report proposal and fold spot-ranking/restriction checks into the planned seller-desk view, and Pat/Jacob will get Tyler Beckincourt access." }
   ];
 
-  const EXTERNAL_DATA = { lastSyncedAt: '2026-12-17' };
+  const EXTERNAL_DATA = { lastSyncedAt: '2026-12-18' };
 
   function buildMarkets(companyName) {
     const callData = MARKET_CALL_DATA[companyName] || {};
