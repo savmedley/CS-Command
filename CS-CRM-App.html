@@ -133,6 +133,13 @@
   const TIERS = ['Enterprise', 'Mid-Market', 'SMB'];
   const HEALTH_SCORES = ['Green', 'Yellow', 'Red'];
 
+  // SCHEDULED SYNC NOTE (2026-12-22): usage-data.json on main is generatedDate 2026-12-03, not today, so it was not used; no
+  // "Weekly Usage Review - Master.xlsx" saved after the 2026-12-08 saves was found, so MARKET_USAGE_DATA and the usageDrop flags are
+  // unchanged. Trello: no new touchpoint cards since the 12/18 AMCN card (only Sinclair Open Items support cards moved to Closed), so
+  // MARKET_CALL_DATA is unchanged. Outlook: 3 customer meetings this week (rebuilt; Friday's Hearst Monterey meeting is no longer on the
+  // calendar). Jira: Atlassian connector unreachable - delta from Glean's Jira index: RO-11522 (Gray) and RO-11509 (Sinclair/Hearst) now
+  // Done; new RO-11532 (Seller Desk DR/TV versions for AMCN, Hearst and Sinclair, account-wide) -> AMCN 9->10, Gray 30->29, Sinclair and
+  // Hearst net unchanged (48, 90). No market-ticket changes (RO-11509/RO-11522 were account-wide).
   // SCHEDULED SYNC NOTE (2026-12-21): usage-data.json on main is generatedDate 2026-12-03, not today, so it was not used; no
   // "Weekly Usage Review - Master.xlsx" saved after the 2026-12-08 saves was found, so MARKET_USAGE_DATA and the usageDrop flags are
   // unchanged. Trello: only new card is AMCN's 12/18 weekly touchpoint (AMCN has no market rows, and this week's AMCN check-in is
@@ -742,12 +749,12 @@
   // across P-code tiers; exempt P-code card from rate max), which cites Entravision's low-rate cards. New RO-11512 (screen jumps after rate
   // changes) names no customer - not counted. usageDrop unchanged (usage-data.json dated 12/03; no workbook newer than the 12/08 saves).
   const ACCOUNT_SYNC_META = {
-    "AMC Networks (AMCN)": { unresolvedTickets: 9, usageDrop: false },
+    "AMC Networks (AMCN)": { unresolvedTickets: 10, usageDrop: false },
     "Nexstar Media Group": { unresolvedTickets: 7, usageDrop: false },
     "Sinclair Broadcast Group": { unresolvedTickets: 48, usageDrop: true },
     "Hearst Television": { unresolvedTickets: 90, usageDrop: false },
     "Entravision Communications": { unresolvedTickets: 29, usageDrop: true },
-    "Gray Television": { unresolvedTickets: 30, usageDrop: true },
+    "Gray Television": { unresolvedTickets: 29, usageDrop: true },
     "Paramount Global": { unresolvedTickets: 0, usageDrop: false },
     "Renda Broadcasting": { unresolvedTickets: 1, usageDrop: false },
     "Capitol Broadcasting Company": { unresolvedTickets: 2, usageDrop: false }
@@ -1060,11 +1067,10 @@
   const WEEKLY_MEETINGS_DATA = [
     { id: "tue-sinclair-accountwide", day: "Tuesday", date: "2026-12-22", time: "11:00 AM ET", company: "Sinclair Broadcast Group", label: "Account-wide", attendees: "Ryan Beinstein, Robert Lewis, Dominick Latorre, Ryan McCoy, Billy Robbins", lastCallNotes: "(Trello, 2026-12-15) Touchpoint with Robert Lewis (covering for Ryan): WOMS testing is going well after live walkthroughs, but four markets want the rate-card Excel export reverted to a filter-friendly format (banners kept in the UI); Revenue Analytics will populate the new Johnstown FOX/ABC rate cards (top priority), Jacob will investigate internal-break flagging and the mock WBFF sports card and email about stations missing from the feed (Eureka, Redding, Richmond), and Robert will discuss late-booked network spots in the forecast with Ryan after Christmas." },
     { id: "wed-renda-ftmyers", day: "Wednesday", date: "2026-12-23", time: "11:00 AM ET", company: "Renda Broadcasting", label: "Ft. Myers", attendees: "Amber Morgerson", lastCallNotes: "2026-11-11 (Outlook): 'RateOptics Check In and Updates - Renda' meeting held with Amber Morgerson; no detailed notes logged beyond the calendar entry (previous check-in was 2026-09-30)." },
-    { id: "wed-hearst-harrisburg", day: "Wednesday", date: "2026-12-23", time: "1:00 PM ET", company: "Hearst Television", label: "HARRISBURG-LNCSTR-lEB-YORK", attendees: "Ben Warntz, David Emlet", lastCallNotes: "2026-12-09 (Trello): Touchpoint with Ben Warntz (WGAL) - Ben is editing Prime rates himself (some below RO recs for now) and hiding swing-break 8P-8P entries; Savannah scheduled a new Monday 7 AM weekly rate card report with A25-54/A35-64 impressions, will check whether Peacock/All Screen sports inventory is in the raw data, give Dave Emlett edit access and remove departed users, and Ben will connect with Pittsburgh (Lauren Finkel/DJ) on the WOMS export process." },
-    { id: "fri-hearst-monterey", day: "Friday", date: "2026-12-25", time: "12:00 PM ET", company: "Hearst Television", label: "MONTEREY-SALINAS", attendees: "Dawnelle Cook, Ken Jones, Brandon Marapao", lastCallNotes: "2026-11-23 (Outlook): 'RateOptics Monthly Touchpoint | Hearst Monterey' held with Dawnelle Cook, Ken Jones and Brandon Marapao; no Trello notes were logged. Previous entry (Outlook, 09/25) set up the monthly touchpoint cadence." }
+    { id: "wed-hearst-harrisburg", day: "Wednesday", date: "2026-12-23", time: "1:00 PM ET", company: "Hearst Television", label: "HARRISBURG-LNCSTR-lEB-YORK", attendees: "Ben Warntz, David Emlet", lastCallNotes: "2026-12-09 (Trello): Touchpoint with Ben Warntz (WGAL) - Ben is editing Prime rates himself (some below RO recs for now) and hiding swing-break 8P-8P entries; Savannah scheduled a new Monday 7 AM weekly rate card report with A25-54/A35-64 impressions, will check whether Peacock/All Screen sports inventory is in the raw data, give Dave Emlett edit access and remove departed users, and Ben will connect with Pittsburgh (Lauren Finkel/DJ) on the WOMS export process." }
   ];
 
-  const EXTERNAL_DATA = { lastSyncedAt: '2026-12-21' };
+  const EXTERNAL_DATA = { lastSyncedAt: '2026-12-22' };
 
   function buildMarkets(companyName) {
     const callData = MARKET_CALL_DATA[companyName] || {};
