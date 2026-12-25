@@ -133,6 +133,12 @@
   const TIERS = ['Enterprise', 'Mid-Market', 'SMB'];
   const HEALTH_SCORES = ['Green', 'Yellow', 'Red'];
 
+  // SCHEDULED SYNC NOTE (2026-12-25): usage-data.json on main is generatedDate 2026-12-03, not today, so it was not used; no
+  // "Weekly Usage Review - Master.xlsx" saved after the 12/22 workbook already used was found, so MARKET_USAGE_DATA and the usageDrop flags
+  // are unchanged. Trello: the only new activity is a 12/24 re-post of the same 12/23 Hearst Harrisburg card already used, so MARKET_CALL_DATA
+  // is unchanged. Outlook: same 2 customer meetings this week (rebuilt). Jira: Atlassian connector unreachable again - Glean's Jira index
+  // shows no RO ticket created or updated since the 12/24 sync (newest is the generic RO-11544, 12/23), so ACCOUNT_SYNC_META and
+  // MARKET_TICKETS_DATA are unchanged.
   // SCHEDULED SYNC NOTE (2026-12-24): usage-data.json on main is generatedDate 2026-12-03, not today, so it was not used. Fallback: the
   // newest workbook is "Weekly Usage Review Master 12_22_2026.xlsx" (General/Usage Report, saved 12/22, Jan-Dec 22). Updated from it: Hearst
   // (all 26 rows; "Multi-Market" and blank rows not added, as on 12/09), Nexstar (4 rows; Multi-Market 7 DA not added) and Renda (74->75 DA);
@@ -1088,13 +1094,15 @@
   // so both were dropped. Excluded: internal (standups, 1:1, focus block, OOO, reminders, holidays), cancelled (standups, Media Vertical
   // Grooming, Renda, AMCN weekly check-in), non-tracked (SXM ProPro Sync) and Monday's 'Touchpoint with Julie (ZENDESK)' (Savannah is the only
   // attendee). lastCallNotes now use the 12/22 Sinclair and 12/23 Hearst Harrisburg Trello cards.
+  // Rebuilt 2026-12-25 from a fresh Outlook pull (same 22 events): same 2 customer meetings - Sinclair (Tue) and Hearst Harrisburg (Wed);
+  // Friday's AMCN weekly check-in is cancelled. Excluded items as on 12/24.
   const WEEKLY_GLANCE_MONDAY = '2026-12-21';
   const WEEKLY_MEETINGS_DATA = [
     { id: "tue-sinclair-accountwide", day: "Tuesday", date: "2026-12-22", time: "11:00 AM ET", company: "Sinclair Broadcast Group", label: "Account-wide", attendees: "Ryan Beinstein, Robert Lewis, Dominick Latorre, Ryan McCoy, Billy Robbins", lastCallNotes: "(Trello, 2026-12-22) Touchpoint with Ryan Beinstein: the rate-saving slowdown fix is believed resolved (ticket to move to Ready to Test for Sinclair validation) and rate-card daypart editing is restored; Ryan wants the sports card grouped by event then program, keeping weekly detail for events but one row per quarter for recurring sports programs - Savannah will confirm the sports-sorting ticket and brainstorm options with JT before next Tuesday's call." },
     { id: "wed-hearst-harrisburg", day: "Wednesday", date: "2026-12-23", time: "1:00 PM ET", company: "Hearst Television", label: "HARRISBURG-LNCSTR-lEB-YORK", attendees: "Ben Warntz, David Emlet", lastCallNotes: "2026-12-23 (Trello): Touchpoint with David Emlet and Ben Warntz (WGAL) - they want Prime grouped by day and sports by league, and flagged Q1 impressions varying week to week and not matching WOMS; David will send Q1 WOMS ratings/impressions and the current Q1 rate card, Revenue Analytics will investigate the estimates with data science, and both teams will revisit the WOMS rate export once the rate card is right." }
   ];
 
-  const EXTERNAL_DATA = { lastSyncedAt: '2026-12-24' };
+  const EXTERNAL_DATA = { lastSyncedAt: '2026-12-25' };
 
   function buildMarkets(companyName) {
     const callData = MARKET_CALL_DATA[companyName] || {};
