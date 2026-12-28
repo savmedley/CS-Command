@@ -133,6 +133,12 @@
   const TIERS = ['Enterprise', 'Mid-Market', 'SMB'];
   const HEALTH_SCORES = ['Green', 'Yellow', 'Red'];
 
+  // SCHEDULED SYNC NOTE (2026-12-28): usage-data.json on main is still generatedDate 2026-12-03, not today, so it was not used; no
+  // "Weekly Usage Review - Master.xlsx" saved after the 12/22 workbook already used was found, so MARKET_USAGE_DATA and the usageDrop flags
+  // are unchanged. Trello: no new touchpoint cards on any tracked board since the 12/23 Hearst Harrisburg card (12/27 Sinclair Open Items
+  // activity is backlog-card updates only), so MARKET_CALL_DATA is unchanged. Outlook: 4 customer meetings this week (rebuilt). Jira:
+  // Atlassian connector unreachable again - Glean's Jira index shows only status changes on already-open RO tickets (RO-10445 Gray WOMS
+  // export now In Progress) and generic/non-tracked tickets since 12/25, so ACCOUNT_SYNC_META and MARKET_TICKETS_DATA are unchanged.
   // SCHEDULED SYNC NOTE (2026-12-25): usage-data.json on main is generatedDate 2026-12-03, not today, so it was not used; no
   // "Weekly Usage Review - Master.xlsx" saved after the 12/22 workbook already used was found, so MARKET_USAGE_DATA and the usageDrop flags
   // are unchanged. Trello: the only new activity is a 12/24 re-post of the same 12/23 Hearst Harrisburg card already used, so MARKET_CALL_DATA
@@ -1096,13 +1102,19 @@
   // attendee). lastCallNotes now use the 12/22 Sinclair and 12/23 Hearst Harrisburg Trello cards.
   // Rebuilt 2026-12-25 from a fresh Outlook pull (same 22 events): same 2 customer meetings - Sinclair (Tue) and Hearst Harrisburg (Wed);
   // Friday's AMCN weekly check-in is cancelled. Excluded items as on 12/24.
-  const WEEKLY_GLANCE_MONDAY = '2026-12-21';
+  // Rebuilt 2026-12-28 from a fresh Outlook pull (22 events, week of 12/28): 4 customer meetings - Sinclair (Tue), Nexstar Champaign (Wed),
+  // Entravision Office Hours (Wed) and Hearst West Palm Beach (Fri 1/1, still on the calendar and not cancelled despite the New Year's Day
+  // block). Excluded: cancelled AMCN weekly check-in (Fri), cancelled Media Pod/RateOptics standups and grooming, internal-only items
+  // (RateOptics Standup Tue, Emilee/Savannah 1:1, OOO blocks, reminders) and the Cumulus focus block (not tracked).
+  const WEEKLY_GLANCE_MONDAY = '2026-12-28';
   const WEEKLY_MEETINGS_DATA = [
-    { id: "tue-sinclair-accountwide", day: "Tuesday", date: "2026-12-22", time: "11:00 AM ET", company: "Sinclair Broadcast Group", label: "Account-wide", attendees: "Ryan Beinstein, Robert Lewis, Dominick Latorre, Ryan McCoy, Billy Robbins", lastCallNotes: "(Trello, 2026-12-22) Touchpoint with Ryan Beinstein: the rate-saving slowdown fix is believed resolved (ticket to move to Ready to Test for Sinclair validation) and rate-card daypart editing is restored; Ryan wants the sports card grouped by event then program, keeping weekly detail for events but one row per quarter for recurring sports programs - Savannah will confirm the sports-sorting ticket and brainstorm options with JT before next Tuesday's call." },
-    { id: "wed-hearst-harrisburg", day: "Wednesday", date: "2026-12-23", time: "1:00 PM ET", company: "Hearst Television", label: "HARRISBURG-LNCSTR-lEB-YORK", attendees: "Ben Warntz, David Emlet", lastCallNotes: "2026-12-23 (Trello): Touchpoint with David Emlet and Ben Warntz (WGAL) - they want Prime grouped by day and sports by league, and flagged Q1 impressions varying week to week and not matching WOMS; David will send Q1 WOMS ratings/impressions and the current Q1 rate card, Revenue Analytics will investigate the estimates with data science, and both teams will revisit the WOMS rate export once the rate card is right." }
+    { id: "tue-sinclair-accountwide", day: "Tuesday", date: "2026-12-29", time: "11:00 AM ET", company: "Sinclair Broadcast Group", label: "Account-wide", attendees: "Ryan Beinstein, Robert Lewis, Dominick Latorre, Ryan McCoy, Billy Robbins", lastCallNotes: "(Trello, 2026-12-22) Touchpoint with Ryan Beinstein: the rate-saving slowdown fix is believed resolved (ticket to move to Ready to Test for Sinclair validation) and rate-card daypart editing is restored; Ryan wants the sports card grouped by event then program, keeping weekly detail for events but one row per quarter for recurring sports programs - Savannah will confirm the sports-sorting ticket and brainstorm options with JT before next Tuesday's call." },
+    { id: "wed-nexstar-champaign", day: "Wednesday", date: "2026-12-30", time: "11:00 AM ET", company: "Nexstar Media Group", label: "Champaign", attendees: "Wendy Glisson, Anne Bialeschki, Angie Salas, Abigail Ritchie, E. Ramey", lastCallNotes: "2026-12-16 (Trello): Touchpoint with Anne Bialeschki, Angie Salas, Abigail Ritchie and Wendy Glisson (WCIA) - focused on getting digital into RateOptics: WCIA will share the existing DMS rate card and locate or create a digital card for core products, and Savannah will discuss loading digital data with JT and explore Copilot for package building." },
+    { id: "wed-entravision-officehours", day: "Wednesday", date: "2026-12-30", time: "4:00 PM ET", company: "Entravision Communications", label: "Office Hours (all markets)", attendees: "Zachary Foster, Miranda Cowdrey, Carmen Sepulveda, Juan Navarro, and others", lastCallNotes: "(Trello, 2026-12-02) Office hours with Zack Foster: RateOptics usage is down as teams source rates from the Salesforce-integrated proposal builder (local AEs pitch two proposals a day); Zack will call Winter to gather per-market feedback on proposal rates and decide on a 2027 refresher email, and RA offered to meet with markets/SVPs to adjust rates in RateOptics." },
+    { id: "fri-hearst-westpalm", day: "Friday", date: "2027-01-01", time: "10:00 AM ET", company: "Hearst Television", label: "WEST PALM BEACH-FT. PIERCE", attendees: "Danny Hastaba, Kristin Davin, Devin Horenstein", lastCallNotes: "2026-11-20 (Trello): Touchpoint with Devin Horenstein (WPBF) - Devin will send Q1/Q2 rate cards in Excel for upload (rounding flagged, market-level rounding once the December release is live); AE rate card defaults (weekly + quarterly, override-only view) and sellout-excl-no-charge metrics to be configured, with AE rate-card training in early January and ADA/Advertiser Insights in February (Rooms To Go used as the negotiation demo)." }
   ];
 
-  const EXTERNAL_DATA = { lastSyncedAt: '2026-12-25' };
+  const EXTERNAL_DATA = { lastSyncedAt: '2026-12-28' };
 
   function buildMarkets(companyName) {
     const callData = MARKET_CALL_DATA[companyName] || {};
