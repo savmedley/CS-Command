@@ -133,6 +133,11 @@
   const TIERS = ['Enterprise', 'Mid-Market', 'SMB'];
   const HEALTH_SCORES = ['Green', 'Yellow', 'Red'];
 
+  // SCHEDULED SYNC NOTE (2026-12-29): usage-data.json on main is still generatedDate 2026-12-03, not today, so it was not used; no
+  // "Weekly Usage Review - Master.xlsx" saved after the 12/22 workbook already used was found, so MARKET_USAGE_DATA and the usageDrop flags
+  // are unchanged. Trello: no new touchpoint cards on any tracked board since the 12/23-12/24 Hearst cards, so MARKET_CALL_DATA is unchanged.
+  // Outlook: same 4 customer meetings this week (rebuilt). Jira: Atlassian connector unreachable - via Glean, new RO-11546 (Hearst WKCF)
+  // added: Hearst 90->91 and listed under ORLANDO-DAYTONA BEACH-MELBOURNE in MARKET_TICKETS_DATA.
   // SCHEDULED SYNC NOTE (2026-12-28): usage-data.json on main is still generatedDate 2026-12-03, not today, so it was not used; no
   // "Weekly Usage Review - Master.xlsx" saved after the 12/22 workbook already used was found, so MARKET_USAGE_DATA and the usageDrop flags
   // are unchanged. Trello: no new touchpoint cards on any tracked board since the 12/23 Hearst Harrisburg card (12/27 Sinclair Open Items
@@ -777,11 +782,14 @@
   // tracked); RO-11537/11539/11541/11544 name no tracked account. usageDrop re-checked Oct vs Nov Days Active grand totals in the 12/22
   // "Weekly Usage Review Master 12_22_2026.xlsx": AMCN 6->17, Nexstar 39->75, Sinclair 1702->1373 (-19%), Hearst 275->320, Entravision
   // 174->103, Gray 24->11, Renda 5->10, Capitol 1->2 - all flags unchanged.
+  // Re-checked 2026-12-29 (Atlassian MCP unreachable - delta from Glean's Jira index of tickets updated 12/27-12/29, not a full JQL recount):
+  // Hearst 90->91 - new RO-11546 (WKCF advertiser insights out of memory, no DB load since drop 12/21). RO-10637 (Sinclair sports sort) moved
+  // to In Progress (already counted); RO-11547 is Audacy (not tracked). No tracked-account RO ticket resolved. usageDrop unchanged.
   const ACCOUNT_SYNC_META = {
     "AMC Networks (AMCN)": { unresolvedTickets: 10, usageDrop: false },
     "Nexstar Media Group": { unresolvedTickets: 7, usageDrop: false },
     "Sinclair Broadcast Group": { unresolvedTickets: 50, usageDrop: true },
-    "Hearst Television": { unresolvedTickets: 90, usageDrop: false },
+    "Hearst Television": { unresolvedTickets: 91, usageDrop: false },
     "Entravision Communications": { unresolvedTickets: 29, usageDrop: true },
     "Gray Television": { unresolvedTickets: 29, usageDrop: true },
     "Paramount Global": { unresolvedTickets: 1, usageDrop: false },
@@ -921,7 +929,7 @@
       "DES MOINES-AMES": "RO-11488: Kelly and Anthony want new business flagged - proposed a Nexstar-style AE Pacing report in Reports Studio; RO-11172: KCCI political-minutes booking detail cited in the cross-customer political-LUR bug; RO-11150: Add an LY AUR metric; RO-11149: New 'under 70% low predicted sellout' insight (+1 more)",
       "MONTEREY-SALINAS": "RO-9737: Jeff's WideOrbit traffic-data cleanup call (shared with Cincinnati); RO-9734: Duplicate KSBW_ET program rows after a station/program breakout; RO-3638: KSBW_ET pipeline failures in generateRDS step (+2 more)",
       "CINCINNATI": "RO-11013: Verification case for the political-LUR credited/displaced-spot bug (WLWT); RO-9737: Jeff's WideOrbit traffic-data cleanup call (shared with Monterey-Salinas)",
-      "ORLANDO-DAYTONA BEACH-MELBOURNE": "RO-10535: WKCF wants LUR violations to account for advertiser added-value bonus spots; RO-10476: Make T2 the primary tier for all stations (screenshot only); RO-2429: Missing historical information for some WKCF prime programs",
+      "ORLANDO-DAYTONA BEACH-MELBOURNE": "RO-11546: WKCF advertiser insights pipeline runs out of memory - no database load since drop 12/21; RO-10535: WKCF wants LUR violations to account for advertiser added-value bonus spots; RO-10476: Make T2 the primary tier for all stations (screenshot only); RO-2429: Missing historical information for some WKCF prime programs",
       "WEST PALM BEACH-FT. PIERCE": "RO-11166: Sports-program order jumped out of order after a data load, reported by Devin (WPBF)",
       "HARRISBURG-LNCSTR-lEB-YORK": "RO-11543: Ben wants Prime grouped by day of week with expand/collapse, like the dayparts; RO-11542: WGAL says impressions are one per quarter - are we calculating them or passing through their ratings?; RO-10764: Wants CPM and impressions added to Rate Performance; RO-10528: Asking whether WGAL digital data exists in the WO feed",
       "KANSAS CITY": "",
@@ -1106,6 +1114,8 @@
   // Entravision Office Hours (Wed) and Hearst West Palm Beach (Fri 1/1, still on the calendar and not cancelled despite the New Year's Day
   // block). Excluded: cancelled AMCN weekly check-in (Fri), cancelled Media Pod/RateOptics standups and grooming, internal-only items
   // (RateOptics Standup Tue, Emilee/Savannah 1:1, OOO blocks, reminders) and the Cumulus focus block (not tracked).
+  // Rebuilt 2026-12-29 from a fresh Outlook pull (22 events, week of 12/28): same 4 customer meetings - Sinclair (Tue), Nexstar Champaign
+  // (Wed), Entravision Office Hours (Wed) and Hearst West Palm Beach (Fri 1/1, still not cancelled). Excluded items as on 12/28.
   const WEEKLY_GLANCE_MONDAY = '2026-12-28';
   const WEEKLY_MEETINGS_DATA = [
     { id: "tue-sinclair-accountwide", day: "Tuesday", date: "2026-12-29", time: "11:00 AM ET", company: "Sinclair Broadcast Group", label: "Account-wide", attendees: "Ryan Beinstein, Robert Lewis, Dominick Latorre, Ryan McCoy, Billy Robbins", lastCallNotes: "(Trello, 2026-12-22) Touchpoint with Ryan Beinstein: the rate-saving slowdown fix is believed resolved (ticket to move to Ready to Test for Sinclair validation) and rate-card daypart editing is restored; Ryan wants the sports card grouped by event then program, keeping weekly detail for events but one row per quarter for recurring sports programs - Savannah will confirm the sports-sorting ticket and brainstorm options with JT before next Tuesday's call." },
@@ -1114,7 +1124,7 @@
     { id: "fri-hearst-westpalm", day: "Friday", date: "2027-01-01", time: "10:00 AM ET", company: "Hearst Television", label: "WEST PALM BEACH-FT. PIERCE", attendees: "Danny Hastaba, Kristin Davin, Devin Horenstein", lastCallNotes: "2026-11-20 (Trello): Touchpoint with Devin Horenstein (WPBF) - Devin will send Q1/Q2 rate cards in Excel for upload (rounding flagged, market-level rounding once the December release is live); AE rate card defaults (weekly + quarterly, override-only view) and sellout-excl-no-charge metrics to be configured, with AE rate-card training in early January and ADA/Advertiser Insights in February (Rooms To Go used as the negotiation demo)." }
   ];
 
-  const EXTERNAL_DATA = { lastSyncedAt: '2026-12-28' };
+  const EXTERNAL_DATA = { lastSyncedAt: '2026-12-29' };
 
   function buildMarkets(companyName) {
     const callData = MARKET_CALL_DATA[companyName] || {};
